@@ -27,29 +27,29 @@
 
   <style>
     :root {
-      /* Palet Warna Earthy Mocha, Warm Taupe & Cream — Senada dengan Thumbnail */
-      --mocha-light: #dfd0c0;
-      --mocha-mid: #b69c84;
-      --mocha-dark: #96775e;
-      --mocha-deep: #6b4c3b;
-      --mocha-rich: #543a2c;
-      --text-dark: #4f3b30;
-      --text-muted: #846d5e;
-      --accent-rose: #a66859;
-      --btn-dark: #5d4335;
-      --card-bg: #fdfbf8;
-      --soft-section: #f6f1eb;
-      --cream-alt: #f0e8df;
-      --border-soft: #dfd3c7;
-      --border-gold: rgba(182, 152, 124, 0.42);
+      /* Palet Organik Watercolor: Parchment Ivory, Warm Mocha, Dusty Rose & Foil Gold */
+      --paper-base: #faf6f0;
+      --paper-warm: #f4ece2;
+      --paper-card: #fffdf9;
+      --mocha-soft: #d9c6b3;
+      --mocha-mid: #b69a80;
+      --mocha-dark: #94745b;
+      --mocha-deep: #6b4b3a;
+      --mocha-ink: #4e372b;
+      --text-muted: #866f60;
+      --accent-rose: #ad6d5e;
+      --foil-gold: #c69f78;
+      --border-hair: rgba(166, 134, 106, 0.34);
+
       --font-serif: 'Cormorant Garamond', Georgia, serif;
       --font-script: 'Great Vibes', cursive;
       --font-sans: 'Montserrat', sans-serif;
 
-      /* Kurva Animasi Ultra-Halus & Romantis */
-      --ease-silk: cubic-bezier(0.25, 0.74, 0.32, 1);
+      /* Kurva Animasi Organik & Mengalir */
+      --ease-silk: cubic-bezier(0.22, 0.8, 0.32, 1);
+      --ease-bloom: cubic-bezier(0.18, 0.89, 0.32, 1.12);
       --ease-exit: cubic-bezier(0.45, 0.05, 0.55, 0.95);
-      --ease-curtain: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-curtain: cubic-bezier(0.7, 0, 0.3, 1);
     }
 
     * {
@@ -64,8 +64,8 @@
 
     body {
       font-family: var(--font-sans);
-      background-color: var(--soft-section);
-      color: var(--text-dark);
+      background-color: var(--paper-base);
+      color: var(--mocha-ink);
       min-height: 100vh;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
@@ -77,15 +77,15 @@
       height: 100dvh;
     }
 
-    /* ==================== PROGRESS BAR FULL WIDTH ==================== */
+    /* ==================== PROGRESS BAR TIPIS FOIL GOLD ==================== */
     .scroll-progress {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
-      height: 3px;
+      height: 2.5px;
       z-index: 95;
-      background: rgba(107, 76, 59, 0.12);
+      background: rgba(107, 75, 58, 0.08);
       opacity: 0;
       transition: opacity 0.9s ease;
     }
@@ -97,88 +97,142 @@
     .scroll-progress-bar {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #e7d4c0, #9b7a60, #6b4c3b);
-      transition: width 0.2s ease-out;
+      background: linear-gradient(90deg, #e7d1ba, #b88c67, #6b4b3a);
+      transition: width 0.18s ease-out;
     }
 
-    /* ==================== NAVBAR PILL MELAYANG (TABLET & DESKTOP) ==================== */
-    .floating-nav {
+    /* ==================== INDIKATOR BAB HALUS DI SAMPING (BUKAN NAVBAR KAKU) ==================== */
+    .chapter-dots {
       position: fixed;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-28px);
-      z-index: 88;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 86;
       display: none;
+      flex-direction: column;
       align-items: center;
-      gap: 4px;
-      padding: 6px 8px;
-      border-radius: 999px;
-      background: rgba(253, 251, 248, 0.84);
-      border: 1px solid rgba(182, 156, 132, 0.36);
-      box-shadow: 0 10px 28px rgba(68, 45, 31, 0.14);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      gap: 14px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.8s ease, transform 0.85s var(--ease-silk);
+      transition: opacity 0.9s ease;
     }
 
-    .floating-nav.visible {
+    .chapter-dots.visible {
       opacity: 1;
       pointer-events: auto;
-      transform: translateX(-50%) translateY(0);
     }
 
-    .floating-nav a {
-      text-decoration: none;
-      font-size: 11.5px;
-      font-weight: 500;
-      letter-spacing: 0.4px;
-      color: var(--mocha-deep);
-      padding: 7px 14px;
-      border-radius: 999px;
-      white-space: nowrap;
-      transition: background 0.28s ease, color 0.28s ease;
+    .chapter-dot {
+      position: relative;
+      width: 9px;
+      height: 9px;
+      transform: rotate(45deg);
+      border: 1.2px solid rgba(107, 75, 58, 0.45);
+      background: rgba(255, 252, 247, 0.72);
+      cursor: pointer;
+      transition: all 0.4s var(--ease-silk);
+      display: block;
     }
 
-    .floating-nav a:hover,
-    .floating-nav a.active {
+    .chapter-dot:hover,
+    .chapter-dot.active {
       background: var(--mocha-deep);
-      color: #fffdf9;
+      border-color: var(--mocha-deep);
+      transform: rotate(45deg) scale(1.38);
+      box-shadow: 0 0 0 4px rgba(182, 154, 128, 0.28);
     }
 
-    .floating-nav .nav-brand {
+    .chapter-dot::before {
+      content: attr(data-label);
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%) rotate(-45deg) translateX(6px);
+      transform-origin: right center;
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 15px;
-      font-weight: 600;
+      font-size: 13px;
       color: var(--mocha-deep);
-      padding: 4px 12px 4px 14px;
-      margin-right: 4px;
-      border-right: 1px solid rgba(182, 156, 132, 0.4);
-      border-radius: 0;
-      background: transparent;
+      background: rgba(255, 253, 249, 0.92);
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(182, 154, 128, 0.35);
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
     }
 
-    .floating-nav .nav-brand:hover {
-      background: transparent;
-      color: var(--mocha-deep);
+    .chapter-dot:hover::before {
+      opacity: 1;
+      transform: translateY(-50%) rotate(-45deg) translateX(0);
     }
 
-    /* ==================== CONTAINER UTAMA FULL-WIDTH ==================== */
+    /* ==================== KELOPAK BUNGA & CAHAYA MELAYANG (ORGANIK) ==================== */
+    .petal-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -30px;
+      border-radius: 75% 15% 75% 15%;
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: petalFall linear infinite;
+    }
+
+    @keyframes petalFall {
+      0% {
+        transform: translate3d(0, -10px, 0) rotate(0deg) rotateX(0deg);
+        opacity: 0;
+      }
+      12% { opacity: 0.62; }
+      50% {
+        transform: translate3d(var(--drift, 40px), 52vh, 0) rotate(160deg) rotateX(60deg);
+        opacity: 0.45;
+      }
+      88% { opacity: 0.28; }
+      100% {
+        transform: translate3d(calc(var(--drift, 40px) * -0.6), 106vh, 0) rotate(340deg) rotateX(140deg);
+        opacity: 0;
+      }
+    }
+
+    /* ==================== KERTAS WATERCOLOR MISTY BERKESINAMBUNGAN ==================== */
     .invitation-wrapper {
       width: 100%;
       min-height: 100vh;
       position: relative;
-      background-color: var(--soft-section);
       overflow-x: hidden;
-      transform: scale(1.02);
-      opacity: 0.4;
-      filter: blur(3px);
+      background-color: var(--paper-base);
+      background-image:
+        radial-gradient(ellipse 68% 32% at 8% 18%, rgba(217, 194, 172, 0.35) 0%, transparent 72%),
+        radial-gradient(ellipse 62% 30% at 92% 38%, rgba(226, 200, 184, 0.32) 0%, transparent 72%),
+        radial-gradient(ellipse 70% 34% at 14% 64%, rgba(214, 188, 164, 0.3) 0%, transparent 74%),
+        radial-gradient(ellipse 66% 30% at 88% 85%, rgba(222, 198, 178, 0.34) 0%, transparent 72%);
+      transform: scale(1.025);
+      opacity: 0.35;
+      filter: blur(4px);
       transition:
-        transform 1.5s var(--ease-silk),
+        transform 1.55s var(--ease-silk),
         opacity 1.25s ease,
         filter 1.25s ease;
+    }
+
+    /* Tekstur Serat Kertas Katun Halus di Seluruh Undangan */
+    .invitation-wrapper::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      opacity: 0.08;
+      pointer-events: none;
+      z-index: 1;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     .invitation-wrapper.active-view {
@@ -187,27 +241,18 @@
       filter: blur(0);
     }
 
-    .section-inner {
-      width: 100%;
-      max-width: 1040px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 3;
-    }
-
-    /* Tekstur Watercolor Warm Taupe & Mocha Cream (Full Width) */
-    .mocha-texture {
-      background-color: #b49a82;
+    .mocha-wash {
+      background-color: #b59a82;
       background-image:
-        radial-gradient(ellipse at 12% 16%, rgba(255, 249, 242, 0.46) 0%, transparent 50%),
-        radial-gradient(ellipse at 88% 20%, rgba(120, 88, 66, 0.45) 0%, transparent 52%),
-        radial-gradient(ellipse at 32% 76%, rgba(246, 236, 224, 0.34) 0%, transparent 48%),
-        radial-gradient(ellipse at 78% 84%, rgba(108, 78, 56, 0.42) 0%, transparent 50%),
-        linear-gradient(155deg, #c6b09a 0%, #a98c72 48%, #c0a68e 100%);
+        radial-gradient(ellipse at 14% 16%, rgba(255, 249, 242, 0.5) 0%, transparent 52%),
+        radial-gradient(ellipse at 86% 20%, rgba(120, 88, 65, 0.44) 0%, transparent 54%),
+        radial-gradient(ellipse at 28% 78%, rgba(247, 236, 224, 0.36) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 84%, rgba(108, 78, 56, 0.42) 0%, transparent 52%),
+        linear-gradient(152deg, #c7b09a 0%, #aa8d73 48%, #c0a68e 100%);
       position: relative;
     }
 
-    .mocha-texture::before {
+    .mocha-wash::before {
       content: "";
       position: absolute;
       inset: 0;
@@ -216,304 +261,279 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
     }
 
-    /* Pemisah Gelombang Organik Tanpa Garis Sambung (Zero-Seam) */
-    .wave-cap {
-      position: absolute;
-      left: 0;
+    .inner {
       width: 100%;
-      height: clamp(26px, 4.2vw, 56px);
-      display: block;
-      pointer-events: none;
-      z-index: 2;
+      max-width: 980px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 3;
     }
 
-    .wave-cap.top {
-      top: -1px;
-    }
-
-    .wave-cap.bottom {
-      bottom: -1px;
-    }
-
-    /* Partikel Cahaya Champagne Melayang di Seluruh Layar */
-    .ambient-particles {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 2;
-      overflow: hidden;
-    }
-
-    .particle {
-      position: absolute;
-      bottom: -20px;
-      border-radius: 50%;
-      background: rgba(255, 248, 238, 0.52);
-      filter: blur(1px);
-      animation: floatUp linear infinite;
-    }
-
-    @keyframes floatUp {
-      0% {
-        transform: translateY(0) translateX(0) scale(0.6);
-        opacity: 0;
-      }
-      18% { opacity: 0.58; }
-      82% { opacity: 0.28; }
-      100% {
-        transform: translateY(-108vh) translateX(26px) scale(1.1);
-        opacity: 0;
-      }
-    }
-
-    /* Ornamen Burung Merpati & Hati */
-    .dove-ornament {
-      width: clamp(64px, 7vw, 86px);
-      height: auto;
-      display: block;
-      margin: 0 auto 14px;
-      opacity: 0.94;
-      filter: drop-shadow(0 2px 6px rgba(72, 48, 34, 0.2));
-    }
-
-    /* ==================== SAMPUL PEMBUKA FULL-CANVAS ==================== */
+    /* ==================== SAMPUL PEMBUKA (STATIONERY ENVELOPE / ARCH) ==================== */
     #cover {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100vh;
       height: 100dvh;
-      transform: translateY(0) scale(1);
       z-index: 100;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: clamp(28px, 6vh, 54px) clamp(24px, 5vw, 56px);
+      padding: clamp(26px, 5vh, 52px) clamp(22px, 5vw, 52px);
       text-align: center;
       color: #fffdf9;
       overflow-y: auto;
       overflow-x: hidden;
       overscroll-behavior: contain;
-      will-change: transform, opacity, filter;
+      transform: translateY(0) scale(1);
+      clip-path: inset(0 0 0 0);
+      will-change: transform, opacity, filter, clip-path;
       transition:
-        transform 1.5s var(--ease-curtain) 0.36s,
-        opacity 1.2s ease 0.42s,
-        filter 1.2s ease 0.4s,
-        visibility 1.5s ease 0.4s;
+        clip-path 1.45s var(--ease-curtain) 0.34s,
+        transform 1.45s var(--ease-curtain) 0.34s,
+        opacity 1.15s ease 0.44s,
+        filter 1.1s ease 0.4s,
+        visibility 1.45s ease 0.42s;
     }
 
-    /* Bingkai Editorial Ganda Tipis di Dalam Cover */
-    .cover-frame {
+    #cover.opened {
+      opacity: 0;
+      transform: scale(1.06);
+      clip-path: inset(0 0 100% 0);
+      filter: blur(6px);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Bingkai Lengkung Tipis Menggambar Sendiri di Cover */
+    .cover-arch-svg {
       position: fixed;
-      inset: clamp(12px, 2.6vw, 28px);
-      border: 1px solid rgba(255, 250, 244, 0.36);
-      border-radius: 24px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(560px, 88vw);
+      height: min(86vh, 720px);
       pointer-events: none;
       z-index: 1;
-      box-shadow: inset 0 0 0 7px rgba(255, 250, 244, 0.06);
-      transition: opacity 0.8s ease;
+      opacity: 0.55;
+      transition: opacity 0.7s ease, transform 1s var(--ease-exit);
     }
 
-    #cover.opening .cover-frame {
+    .cover-arch-path {
+      fill: none;
+      stroke: #fff9f2;
+      stroke-width: 1.2;
+      stroke-dasharray: 2200;
+      stroke-dashoffset: 2200;
+      animation: drawStroke 2.4s var(--ease-silk) 0.25s forwards;
+    }
+
+    .cover-arch-inner {
+      fill: none;
+      stroke: rgba(255, 249, 242, 0.5);
+      stroke-width: 0.8;
+      stroke-dasharray: 5 6;
       opacity: 0;
+      animation: fadeSimple 1.5s ease 1.1s forwards;
     }
 
-    /* Watermark Monogram Besar Halus di Latar Cover */
+    #cover.opening .cover-arch-svg {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(1.12);
+    }
+
+    @keyframes drawStroke {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes fadeSimple {
+      to { opacity: 1; }
+    }
+
     .cover-watermark {
       position: fixed;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: clamp(140px, 26vw, 340px);
-      color: rgba(255, 250, 244, 0.06);
-      letter-spacing: 8px;
+      font-family: var(--font-script);
+      font-size: clamp(160px, 32vw, 380px);
+      color: rgba(255, 250, 244, 0.055);
       white-space: nowrap;
-      user-select: none;
       pointer-events: none;
+      user-select: none;
       z-index: 0;
     }
 
     .cover-card {
       position: relative;
       z-index: 3;
-      max-width: 680px;
+      max-width: 560px;
       width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: clamp(18px, 4.2vh, 34px);
+      gap: clamp(16px, 3.6vh, 28px);
     }
 
-    #cover.opening .cover-anim {
-      animation: coverFadeOut 0.88s var(--ease-exit) forwards;
-    }
-
-    #cover.opening .cover-anim.d1 { animation-delay: 0s; }
-    #cover.opening .cover-anim.d2 { animation-delay: 0.05s; }
-    #cover.opening .cover-anim.d3 { animation-delay: 0.1s; }
-    #cover.opening .cover-anim.d4 { animation-delay: 0.14s; }
-    #cover.opening .cover-anim.d5 { animation-delay: 0.2s; }
-    #cover.opening .cover-anim.d6 { animation-delay: 0.26s; }
-
-    #cover.opening .floral-cover-br {
-      animation: coverFloralOutBR 1.05s var(--ease-exit) forwards;
-    }
-
-    #cover.opening .floral-cover-tl {
-      animation: coverFloralOutTL 1.05s var(--ease-exit) forwards;
-    }
-
-    #cover.opened {
-      opacity: 0;
-      transform: translateY(-100%) scale(1.03);
-      filter: blur(6px);
-      visibility: hidden;
-      pointer-events: none;
-    }
-
+    /* Animasi Cover Masuk Bervariasi */
     .cover-anim {
       opacity: 0;
-      transform: translateY(20px) scale(0.98);
+      transform: translateY(20px) scale(0.97);
       filter: blur(5px);
-      animation: coverFadeIn 1.4s var(--ease-silk) forwards;
+      animation: coverIn 1.35s var(--ease-silk) forwards;
     }
 
-    .cover-anim.d1 { animation-delay: 0.18s; }
-    .cover-anim.d2 { animation-delay: 0.44s; }
+    .cover-spread {
+      opacity: 0;
+      letter-spacing: 0px;
+      animation: coverSpread 1.5s var(--ease-silk) 0.3s forwards;
+    }
+
+    .cover-anim.d1 { animation-delay: 0.15s; }
+    .cover-anim.d2 { animation-delay: 0.45s; }
     .cover-anim.d3 { animation-delay: 0.68s; }
-    .cover-anim.d4 { animation-delay: 0.92s; }
+    .cover-anim.d4 { animation-delay: 0.9s; }
     .cover-anim.d5 { animation-delay: 1.18s; }
     .cover-anim.d6 { animation-delay: 1.42s; }
 
-    @keyframes coverFadeIn {
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-        filter: blur(0);
-      }
+    @keyframes coverIn {
+      to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
     }
 
-    @keyframes coverFadeOut {
+    @keyframes coverSpread {
+      from { opacity: 0; letter-spacing: 0.5px; transform: translateY(8px); }
+      to { opacity: 1; letter-spacing: 4.5px; transform: translateY(0); }
+    }
+
+    #cover.opening .cover-anim,
+    #cover.opening .cover-spread {
+      animation: coverOut 0.85s var(--ease-exit) forwards;
+    }
+
+    #cover.opening .d1 { animation-delay: 0s; }
+    #cover.opening .d2 { animation-delay: 0.04s; }
+    #cover.opening .d3 { animation-delay: 0.08s; }
+    #cover.opening .d4 { animation-delay: 0.12s; }
+    #cover.opening .d5 { animation-delay: 0.16s; }
+    #cover.opening .d6 { animation-delay: 0.2s; }
+
+    @keyframes coverOut {
       from { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
-      to { opacity: 0; transform: translateY(-22px) scale(0.96); filter: blur(6px); }
+      to { opacity: 0; transform: translateY(-24px) scale(0.94); filter: blur(7px); }
     }
 
-    @keyframes coverFloralOutBR {
-      to { opacity: 0; transform: translate(32px, 24px) rotate(12deg) scale(0.88); }
-    }
-
-    @keyframes coverFloralOutTL {
-      to { opacity: 0; transform: translate(-32px, -24px) rotate(188deg) scale(0.88); }
+    .cover-dove {
+      width: clamp(68px, 7.5vw, 88px);
+      height: auto;
+      display: block;
+      margin: 0 auto 8px;
+      filter: drop-shadow(0 2px 6px rgba(68, 44, 30, 0.2));
     }
 
     .label-wedding {
-      font-size: clamp(11px, 1.3vw, 13px);
-      letter-spacing: 4px;
+      font-size: clamp(10.5px, 1.25vw, 12.5px);
+      letter-spacing: 4.5px;
       font-weight: 400;
       text-transform: uppercase;
       color: rgba(255, 250, 244, 0.94);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .cover-names {
-      font-family: var(--font-serif);
-      font-size: clamp(42px, 7.6vw, 76px);
+      font-family: var(--font-script);
+      font-size: clamp(56px, 9.5vw, 96px);
       font-weight: 400;
-      line-height: 1.06;
-      letter-spacing: 3px;
-      color: #ffffff;
-      text-shadow: 0 3px 16px rgba(72, 48, 32, 0.28);
+      line-height: 0.98;
+      color: #fffdf9;
+      text-shadow: 0 4px 18px rgba(72, 48, 32, 0.28);
     }
 
     .cover-names .amp {
       display: block;
+      font-family: var(--font-serif);
       font-style: italic;
-      font-size: 0.8em;
-      margin: 4px 0;
-      color: #fbf0e3;
+      font-size: 0.48em;
+      margin: 6px 0 2px;
+      color: #f9ecdd;
     }
 
     .cover-date-tag {
-      font-size: clamp(11.5px, 1.3vw, 13px);
-      letter-spacing: 2.8px;
+      font-family: var(--font-serif);
+      font-size: clamp(14px, 1.7vw, 17px);
+      letter-spacing: 3px;
       text-transform: uppercase;
-      color: rgba(255, 250, 244, 0.92);
-      padding-top: 12px;
-      border-top: 1px solid rgba(255, 250, 244, 0.45);
-      display: inline-block;
+      color: rgba(255, 250, 244, 0.94);
+      margin-top: 8px;
     }
 
-    .cover-guest-box {
-      padding: 14px 28px;
-      border-radius: 18px;
-      background: rgba(255, 250, 244, 0.14);
-      border: 1px solid rgba(255, 250, 244, 0.34);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      min-width: min(300px, 84vw);
+    .cover-guest-wrap {
+      padding: 12px 26px;
+      border-top: 1px solid rgba(255, 250, 244, 0.36);
+      border-bottom: 1px solid rgba(255, 250, 244, 0.36);
+      min-width: min(280px, 80vw);
     }
 
     .guest-greeting {
-      font-size: 11.5px;
-      line-height: 1.6;
-      color: rgba(255, 250, 244, 0.92);
+      font-size: 11px;
+      letter-spacing: 0.8px;
+      color: rgba(255, 250, 244, 0.9);
       margin-bottom: 4px;
     }
 
     .guest-name-display {
-      font-family: var(--font-sans);
-      font-size: clamp(18px, 2.6vw, 22px);
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 3vw, 28px);
       font-weight: 600;
       color: #ffffff;
-      text-shadow: 0 1px 8px rgba(72, 48, 34, 0.28);
+      letter-spacing: 0.6px;
+      text-shadow: 0 2px 10px rgba(68, 44, 30, 0.28);
       word-break: break-word;
     }
 
+    /* Tombol Wax-Seal / Amplop Buka Undangan */
     .btn-open {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: #fdfbf8;
+      background: #fdfaf5;
       color: var(--mocha-deep);
-      border: 1px solid rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.8);
       padding: 13px 30px;
       border-radius: 999px;
       font-family: var(--font-sans);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 10px 26px rgba(68, 44, 30, 0.28);
-      transition: transform 0.35s var(--ease-silk), box-shadow 0.35s ease, background 0.3s ease;
-      animation: gentlePulseBtn 3.6s ease-in-out 2.3s infinite;
+      box-shadow: 0 12px 28px rgba(64, 40, 26, 0.28);
+      transition: transform 0.35s var(--ease-bloom), box-shadow 0.35s ease, background 0.3s ease;
+      animation: sealGlow 3.6s ease-in-out 2.2s infinite;
     }
 
     .btn-open:hover {
       background: #ffffff;
-      transform: translateY(-2px);
+      transform: translateY(-3px) scale(1.02);
     }
 
     .btn-open:active {
-      transform: scale(0.96);
+      transform: scale(0.95);
     }
 
-    @keyframes gentlePulseBtn {
-      0%, 100% { box-shadow: 0 10px 26px rgba(68, 44, 30, 0.25), 0 0 0 0 rgba(255, 249, 242, 0.45); }
-      50% { box-shadow: 0 12px 30px rgba(68, 44, 30, 0.3), 0 0 0 12px rgba(255, 249, 242, 0); }
+    @keyframes sealGlow {
+      0%, 100% { box-shadow: 0 12px 28px rgba(64, 40, 26, 0.24), 0 0 0 0 rgba(255, 249, 242, 0.45); }
+      50% { box-shadow: 0 14px 32px rgba(64, 40, 26, 0.32), 0 0 0 13px rgba(255, 249, 242, 0); }
     }
 
-    /* ==================== ORNAMEN BUNGA BOTANICAL ==================== */
+    /* ==================== ORNAMEN BUNGA & RANTING ==================== */
     .floral {
       display: block;
       width: 100%;
       height: auto;
       pointer-events: none;
-      filter: drop-shadow(0 8px 16px rgba(68, 44, 30, 0.2));
+      filter: drop-shadow(0 8px 16px rgba(68, 44, 30, 0.18));
       transform-origin: bottom center;
     }
 
@@ -521,86 +541,99 @@
       position: fixed;
       top: clamp(-30px, -2vw, -12px);
       left: clamp(-28px, -2vw, -10px);
-      width: clamp(138px, 22vw, 270px);
+      width: clamp(138px, 22vw, 280px);
       z-index: 2;
       pointer-events: none;
       opacity: 0.92;
       transform: rotate(176deg);
       animation: floralSwayTL 11s ease-in-out infinite;
+      transition: opacity 0.9s ease, transform 1s var(--ease-exit);
     }
 
     .floral-cover-br {
       position: fixed;
       bottom: clamp(-28px, -2vw, -10px);
       right: clamp(-26px, -2vw, -10px);
-      width: clamp(148px, 24vw, 290px);
+      width: clamp(148px, 24vw, 300px);
       z-index: 2;
       pointer-events: none;
       opacity: 0.94;
-      animation: floralSwayRight 10s ease-in-out infinite;
+      animation: floralSwayBR 10s ease-in-out infinite;
+      transition: opacity 0.9s ease, transform 1s var(--ease-exit);
     }
 
-    .floral-wrap {
+    #cover.opening .floral-cover-tl {
+      opacity: 0;
+      transform: translate(-36px, -26px) rotate(186deg) scale(0.86);
+    }
+
+    #cover.opening .floral-cover-br {
+      opacity: 0;
+      transform: translate(36px, 26px) rotate(12deg) scale(0.86);
+    }
+
+    .floral-corner {
       position: absolute;
       pointer-events: none;
       z-index: 2;
+      will-change: transform;
     }
 
-    .floral-wrap.hero-tl {
-      top: -24px;
-      left: -26px;
-      width: clamp(128px, 19vw, 250px);
-      opacity: 0.88;
+    .floral-corner.hero-tl {
+      top: -22px;
+      left: -24px;
+      width: clamp(134px, 20vw, 270px);
+      opacity: 0.9;
     }
 
-    .floral-wrap.hero-tr {
-      top: -24px;
-      right: -26px;
-      width: clamp(128px, 19vw, 250px);
-      opacity: 0.88;
+    .floral-corner.hero-tr {
+      top: -22px;
+      right: -24px;
+      width: clamp(134px, 20vw, 270px);
+      opacity: 0.9;
     }
 
-    .floral-wrap.couple-tl {
-      top: -26px;
-      left: -28px;
-      width: clamp(92px, 14vw, 175px);
-      opacity: 0.42;
+    .floral-corner.event-tl {
+      top: 10px;
+      left: -34px;
+      width: clamp(110px, 16vw, 210px);
+      opacity: 0.55;
     }
 
-    .floral-wrap.couple-br {
-      bottom: -26px;
-      right: -26px;
-      width: clamp(98px, 15vw, 185px);
-      opacity: 0.48;
+    .floral-corner.event-br {
+      bottom: 10px;
+      right: -34px;
+      width: clamp(115px, 16vw, 215px);
+      opacity: 0.55;
     }
 
-    .floral-wrap.footer-bl {
+    .floral-corner.footer-bl {
       bottom: -24px;
       left: -24px;
-      width: clamp(118px, 17vw, 220px);
-      opacity: 0.72;
+      width: clamp(122px, 18vw, 235px);
+      opacity: 0.78;
     }
 
-    .floral-wrap.footer-br {
+    .floral-corner.footer-br {
       bottom: -24px;
       right: -24px;
-      width: clamp(118px, 17vw, 220px);
-      opacity: 0.72;
+      width: clamp(122px, 18vw, 235px);
+      opacity: 0.78;
     }
 
-    .floral-rot-tl { transform: rotate(176deg); animation: floralSwayTL 11s ease-in-out infinite; }
-    .floral-rot-tr { transform: scaleX(-1) rotate(176deg); animation: floralSwayTR 11.5s ease-in-out infinite; }
-    .floral-rot-bl { transform: scaleX(-1); animation: floralSwayBL 10.5s ease-in-out infinite; }
-    .floral-rot-br { animation: floralSwayRight 10s ease-in-out infinite; }
+    .sway-tl { transform: rotate(176deg); animation: floralSwayTL 11s ease-in-out infinite; }
+    .sway-tr { transform: scaleX(-1) rotate(176deg); animation: floralSwayTR 11.5s ease-in-out infinite; }
+    .sway-bl { transform: scaleX(-1); animation: floralSwayBL 10.5s ease-in-out infinite; }
+    .sway-br { animation: floralSwayBR 10s ease-in-out infinite; }
 
-    @keyframes floralSwayRight {
+    @keyframes floralSwayBR {
       0%, 100% { transform: rotate(0deg) translateY(0); }
-      50% { transform: rotate(-3.5deg) translateY(-4px); }
+      50% { transform: rotate(-4deg) translateY(-5px); }
     }
 
     @keyframes floralSwayBL {
       0%, 100% { transform: scaleX(-1) rotate(0deg) translateY(0); }
-      50% { transform: scaleX(-1) rotate(-3.5deg) translateY(-4px); }
+      50% { transform: scaleX(-1) rotate(-4deg) translateY(-5px); }
     }
 
     @keyframes floralSwayTL {
@@ -613,7 +646,29 @@
       50% { transform: scaleX(-1) rotate(180deg) translateY(5px); }
     }
 
-    /* ==================== TOMBOL MUSIK POJOK KANAN BAWAH (TIDAK TABRAKAN) ==================== */
+    /* Pemisah Ranting Daun SVG Menggambar Sendiri */
+    .botanical-divider {
+      width: clamp(150px, 24vw, 220px);
+      height: 30px;
+      display: block;
+      margin: 0 auto;
+      color: var(--mocha-mid);
+    }
+
+    .botanical-divider path,
+    .draw-svg path {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      transition: stroke-dashoffset 1.85s var(--ease-silk) var(--delay, 0ms);
+    }
+
+    .in-view .botanical-divider path,
+    .botanical-divider.in-view path,
+    .draw-svg.in-view path {
+      stroke-dashoffset: 0;
+    }
+
+    /* ==================== TOMBOL MUSIK POJOK KANAN BAWAH ==================== */
     .music-toggle {
       position: fixed;
       right: 18px;
@@ -623,23 +678,19 @@
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      background: rgba(253, 251, 248, 0.94);
-      border: 1px solid rgba(107, 76, 59, 0.28);
+      background: rgba(255, 253, 249, 0.92);
+      border: 1px solid rgba(107, 75, 58, 0.28);
       color: var(--mocha-deep);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 8px 24px rgba(56, 36, 24, 0.24);
+      box-shadow: 0 8px 24px rgba(56, 36, 24, 0.22);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.85s ease, transform 0.85s var(--ease-silk), background 0.3s ease;
-    }
-
-    .music-toggle:hover {
-      background: #ffffff;
+      transition: opacity 0.85s ease, transform 0.85s var(--ease-bloom);
     }
 
     .music-toggle.visible {
@@ -657,369 +708,444 @@
       to { transform: rotate(360deg); }
     }
 
-    /* ==================== 1. HERO FULL-WIDTH + QUOTE & COUNTDOWN ==================== */
+    /* ==================== 1. HERO DREAMY (TANPA NAVBAR, FADE HALUS KE KERTAS) ==================== */
     .hero-section {
-      padding: clamp(68px, 11vh, 128px) clamp(18px, 4vw, 40px) clamp(48px, 7vh, 72px);
+      min-height: clamp(480px, 84vh, 760px);
+      padding: clamp(68px, 11vh, 110px) clamp(20px, 4vw, 44px) clamp(86px, 13vh, 132px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
       text-align: center;
       position: relative;
       overflow: hidden;
-    }
-
-    .hero-arch-frame {
-      position: relative;
-      z-index: 3;
-      max-width: 680px;
-      margin: 0 auto clamp(42px, 6.5vh, 66px);
-      padding: clamp(34px, 6vw, 56px) clamp(22px, 4vw, 48px) clamp(26px, 4vw, 38px);
-      border-radius: 260px 260px 28px 28px;
-      border: 1px solid rgba(255, 250, 244, 0.38);
-      background: rgba(255, 250, 244, 0.08);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-    }
-
-    .hero-header {
       color: #fffdf9;
     }
 
-    .hero-names {
-      font-family: var(--font-serif);
-      font-size: clamp(44px, 7vw, 72px);
-      font-weight: 400;
-      line-height: 1.08;
-      letter-spacing: 2.5px;
-      margin: 10px 0 16px;
-      text-shadow: 0 3px 14px rgba(72, 48, 32, 0.24);
+    /* Transisi Kabut Lembut ke Kertas Cream (Bukan Garis Kaku!) */
+    .hero-mist-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: clamp(72px, 12vh, 128px);
+      background: linear-gradient(180deg, rgba(250, 246, 240, 0) 0%, rgba(250, 246, 240, 0.65) 58%, var(--paper-base) 100%);
+      pointer-events: none;
+      z-index: 3;
     }
 
-    .hero-names .name-line {
+    .hero-center {
+      position: relative;
+      z-index: 4;
+      max-width: 680px;
+    }
+
+    .hero-dove {
+      width: clamp(72px, 8vw, 96px);
+      height: auto;
+      margin: 0 auto 14px;
+      display: block;
+      color: #fffdf9;
+      filter: drop-shadow(0 2px 8px rgba(72, 48, 32, 0.22));
+    }
+
+    .hero-eyebrow {
+      font-size: clamp(11px, 1.3vw, 13px);
+      letter-spacing: 4.5px;
+      text-transform: uppercase;
+      color: rgba(255, 250, 244, 0.92);
+      margin-bottom: 12px;
+    }
+
+    .hero-names {
+      font-family: var(--font-script);
+      font-size: clamp(62px, 10.5vw, 110px);
+      font-weight: 400;
+      line-height: 0.98;
+      margin: 8px 0 18px;
+      color: #fffdf9;
+      text-shadow: 0 5px 22px rgba(72, 48, 32, 0.26);
+    }
+
+    .hero-names .name-word {
       display: inline-block;
     }
 
     .hero-names .hero-amp {
+      font-family: var(--font-serif);
       font-style: italic;
-      color: #fbf0e3;
-      margin: 0 8px;
+      font-size: 0.52em;
+      color: #faeadd;
+      margin: 0 14px;
+      vertical-align: middle;
     }
 
-    .hero-date {
-      font-size: clamp(12px, 1.3vw, 14px);
+    .hero-date-ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-serif);
+      font-size: clamp(15px, 1.9vw, 20px);
       letter-spacing: 3px;
       text-transform: uppercase;
-      color: rgba(255, 250, 244, 0.94);
+      color: #fffdf9;
+      margin-bottom: 26px;
     }
 
-    .scroll-hint {
-      margin-top: 26px;
+    .hero-date-ribbon .r-line {
+      width: clamp(24px, 5vw, 48px);
+      height: 1px;
+      background: rgba(255, 250, 244, 0.65);
+    }
+
+    .scroll-cue {
       display: inline-flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
       font-size: 10px;
-      letter-spacing: 2.5px;
+      letter-spacing: 3px;
       text-transform: uppercase;
       color: rgba(255, 250, 244, 0.88);
     }
 
-    .scroll-hint-inner {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      animation: bounceScroll 2.8s ease-in-out infinite;
+    .scroll-stem {
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(180deg, rgba(255, 250, 244, 0.9), transparent);
+      animation: scrollPulse 2.4s ease-in-out infinite;
     }
 
-    @keyframes bounceScroll {
-      0%, 100% { transform: translateY(0); opacity: 0.65; }
-      50% { transform: translateY(6px); opacity: 1; }
+    @keyframes scrollPulse {
+      0%, 100% { transform: scaleY(0.6); opacity: 0.5; transform-origin: top; }
+      50% { transform: scaleY(1); opacity: 1; transform-origin: top; }
     }
 
-    /* Quote & Countdown Card — Elegan & Lebar Proporsional */
-    .quote-band {
-      background-color: var(--soft-section);
-      padding: 0 clamp(18px, 4vw, 40px) clamp(44px, 7vh, 72px);
-      position: relative;
-      z-index: 4;
-    }
-
-    .quote-card {
-      position: relative;
-      z-index: 4;
-      max-width: 820px;
-      margin: clamp(-52px, -6vw, -36px) auto 0;
-      background: var(--card-bg);
-      border-radius: 28px;
-      padding: clamp(32px, 5vw, 52px) clamp(22px, 5vw, 58px);
+    /* ==================== 2. AYAT & COUNTDOWN ORGANIK (TANPA KOTAK KAKU) ==================== */
+    .quote-section {
+      padding: clamp(32px, 5vh, 56px) clamp(22px, 5vw, 48px) clamp(56px, 8vh, 88px);
       text-align: center;
-      box-shadow: 0 18px 44px rgba(74, 49, 34, 0.14);
-      border: 1px solid var(--border-gold);
+      position: relative;
+      z-index: 4;
     }
 
-    .quote-text {
-      max-width: 620px;
-      margin: 0 auto 14px;
-      font-family: var(--font-serif);
-      font-size: clamp(15px, 1.9vw, 18px);
-      line-height: 1.78;
-      font-style: italic;
-      color: var(--text-dark);
-    }
-
-    .quote-source {
-      font-size: 12.5px;
-      letter-spacing: 1px;
-      font-weight: 500;
-      color: var(--mocha-deep);
-      margin-bottom: 28px;
-    }
-
-    .orn-line {
-      width: 120px;
-      height: 1px;
-      margin: 0 auto 26px;
-      background: linear-gradient(90deg, transparent, #c7b099, transparent);
-    }
-
-    .save-date-label {
-      font-size: 11.5px;
-      letter-spacing: 3.2px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      margin-bottom: 20px;
-    }
-
-    .countdown-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: clamp(8px, 2vw, 18px);
-      max-width: 560px;
+    .quote-open {
+      max-width: 720px;
       margin: 0 auto;
     }
 
-    .cd-box {
+    .quote-mark {
+      font-family: var(--font-serif);
+      font-size: 56px;
+      line-height: 0.5;
+      color: rgba(182, 154, 128, 0.5);
+      margin-bottom: 12px;
+      user-select: none;
+    }
+
+    .quote-text {
+      font-family: var(--font-serif);
+      font-size: clamp(17px, 2.3vw, 22px);
+      line-height: 1.78;
+      font-style: italic;
+      color: var(--mocha-ink);
+      margin-bottom: 16px;
+    }
+
+    .quote-source {
+      font-size: 12px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--mocha-deep);
+      font-weight: 500;
+      margin-bottom: 30px;
+    }
+
+    .save-date-title {
+      font-family: var(--font-script);
+      font-size: clamp(34px, 4.5vw, 46px);
+      color: var(--mocha-deep);
+      margin: 26px 0 24px;
+      font-weight: 400;
+    }
+
+    /* Countdown Lingkaran Organik Bergelombang (Bukan Grid Kotak Biasa!) */
+    .countdown-rings {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: clamp(12px, 3vw, 28px);
+    }
+
+    .cd-ring {
+      width: clamp(72px, 14vw, 108px);
+      height: clamp(72px, 14vw, 108px);
+      border-radius: 50%;
+      background: rgba(255, 253, 249, 0.88);
+      border: 1px solid rgba(182, 154, 128, 0.5);
+      box-shadow:
+        0 10px 26px rgba(107, 75, 58, 0.08),
+        inset 0 0 0 5px rgba(244, 236, 226, 0.65);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: clamp(10px, 2vw, 18px) 6px;
-      border-radius: 16px;
-      background: #f7f2ec;
-      border: 1px solid rgba(215, 197, 178, 0.55);
+      position: relative;
+      transition: transform 0.5s var(--ease-bloom);
+    }
+
+    .cd-ring:hover {
+      transform: translateY(-5px) scale(1.04);
     }
 
     .cd-num {
       font-family: var(--font-serif);
-      font-size: clamp(28px, 4vw, 40px);
+      font-size: clamp(26px, 3.8vw, 38px);
       font-weight: 500;
       color: var(--mocha-deep);
-      line-height: 1.1;
+      line-height: 1;
       transition: transform 0.45s ease;
     }
 
     .cd-num.tick {
-      transform: scale(1.06);
+      transform: scale(1.08);
     }
 
     .cd-label {
-      font-size: 10.5px;
-      letter-spacing: 1px;
+      font-size: clamp(9px, 1vw, 10.5px);
+      letter-spacing: 1.5px;
       text-transform: uppercase;
       color: var(--text-muted);
       margin-top: 4px;
     }
 
-    /* ==================== 2. PROFIL MEMPELAI (SYMMETRICAL SPREAD) ==================== */
+    /* ==================== 3. PROFIL MEMPELAI ASIMETRIS EDITORIAL ==================== */
     .couple-section {
-      background-color: var(--soft-section);
-      padding: clamp(28px, 5vh, 52px) clamp(18px, 4vw, 40px) clamp(56px, 8vh, 88px);
+      padding: clamp(44px, 7vh, 76px) clamp(20px, 5vw, 48px) clamp(64px, 9vh, 104px);
       position: relative;
-      overflow: hidden;
+      z-index: 4;
     }
 
-    .section-eyebrow {
+    .chapter-intro {
       text-align: center;
+      margin-bottom: clamp(32px, 5vh, 54px);
+    }
+
+    .chapter-kicker {
       font-size: 11px;
-      letter-spacing: 3.2px;
+      letter-spacing: 3.8px;
       text-transform: uppercase;
       color: var(--text-muted);
       margin-bottom: 6px;
     }
 
-    .couple-heading {
-      text-align: center;
+    .chapter-script {
       font-family: var(--font-script);
-      font-size: clamp(38px, 5vw, 52px);
+      font-size: clamp(42px, 6vw, 60px);
       font-weight: 400;
       color: var(--mocha-deep);
-      margin-bottom: clamp(24px, 4vh, 38px);
+      line-height: 1.05;
     }
 
-    .couple-card {
-      max-width: 940px;
+    .couple-editorial {
+      max-width: 900px;
       margin: 0 auto;
-      background: var(--card-bg);
-      border-radius: 32px;
-      padding: clamp(42px, 6vw, 68px) clamp(24px, 5vw, 62px);
-      box-shadow: 0 18px 44px rgba(74, 49, 34, 0.1);
-      border: 1px solid var(--border-gold);
-      position: relative;
-      overflow: hidden;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 24px;
+      gap: 28px;
       align-items: center;
+      position: relative;
     }
 
-    .couple-card::after {
+    .couple-person {
+      position: relative;
+      text-align: center;
+      padding: clamp(28px, 4vw, 42px) clamp(22px, 3.5vw, 36px);
+      border-radius: 160px 160px 30px 30px;
+      background: linear-gradient(180deg, rgba(255, 253, 249, 0.92), rgba(250, 244, 236, 0.72));
+      border: 1px solid rgba(182, 154, 128, 0.36);
+      box-shadow: 0 14px 36px rgba(96, 68, 50, 0.07);
+    }
+
+    .couple-person::after {
       content: "";
       position: absolute;
-      inset: 12px;
-      border-radius: 22px;
-      border: 1px solid rgba(182, 156, 132, 0.22);
+      inset: 9px;
+      border-radius: 152px 152px 23px 23px;
+      border: 1px dashed rgba(182, 154, 128, 0.36);
       pointer-events: none;
     }
 
-    .person-block {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      padding: 8px 6px;
+    .person-monogram-crest {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #f3e8dc, #e5d2bf);
+      border: 1px solid rgba(148, 116, 91, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-script);
+      font-size: 36px;
+      color: var(--mocha-deep);
+      box-shadow: 0 6px 16px rgba(107, 75, 58, 0.12);
     }
 
     .watermark-nick {
       font-family: var(--font-script);
-      font-size: clamp(50px, 6vw, 68px);
-      color: rgba(182, 156, 132, 0.28);
-      line-height: 0.72;
-      margin-bottom: -10px;
+      font-size: clamp(46px, 5.5vw, 60px);
+      color: rgba(182, 154, 128, 0.32);
+      line-height: 0.7;
+      margin-bottom: -8px;
       user-select: none;
-    }
-
-    .person-role {
-      font-size: 10.5px;
-      letter-spacing: 2.2px;
-      text-transform: uppercase;
-      color: var(--accent-rose);
-      margin-bottom: 6px;
-      font-weight: 500;
     }
 
     .person-fullname {
       font-family: var(--font-serif);
-      font-size: clamp(27px, 3.2vw, 34px);
+      font-size: clamp(27px, 3.3vw, 34px);
       font-weight: 500;
       color: var(--mocha-deep);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       position: relative;
       z-index: 2;
     }
 
     .person-meta {
       font-size: clamp(12px, 1.3vw, 13px);
-      line-height: 1.78;
+      line-height: 1.8;
       color: var(--text-muted);
-    }
-
-    .couple-divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      color: var(--mocha-mid);
-      font-family: var(--font-serif);
       position: relative;
       z-index: 2;
     }
 
-    .couple-divider .div-line {
-      display: inline-block;
-      width: 44px;
-      height: 1px;
-      background: #d5c3b2;
-    }
-
-    .couple-divider .amp-badge {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      border: 1px solid #d5c3b2;
-      background: #faf5ef;
-      display: inline-flex;
+    .couple-ampersand {
+      display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-style: italic;
-      font-size: 28px;
+      gap: 10px;
       color: var(--mocha-deep);
-      flex-shrink: 0;
     }
 
-    /* ==================== 3. WEDDING EVENT (ARCHED CARDS) ==================== */
+    .couple-ampersand .amp-circle {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 1px solid rgba(166, 134, 106, 0.48);
+      background: rgba(255, 253, 249, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 32px;
+      box-shadow: 0 8px 22px rgba(107, 75, 58, 0.1);
+      animation: gentleBreathe 4.6s ease-in-out infinite;
+    }
+
+    @keyframes gentleBreathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    /* ==================== 4. WEDDING EVENT (KARTU UNDANGAN LAPISAN ORGANIK) ==================== */
     .event-section {
-      padding: clamp(82px, 11vh, 126px) clamp(18px, 4vw, 40px) clamp(88px, 12vh, 134px);
+      padding: clamp(78px, 11vh, 124px) clamp(20px, 5vw, 48px) clamp(84px, 12vh, 132px);
       position: relative;
       overflow: hidden;
+    }
+
+    .mist-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: clamp(58px, 9vh, 100px);
+      background: linear-gradient(180deg, var(--paper-base) 0%, rgba(250, 246, 240, 0.55) 45%, rgba(250, 246, 240, 0) 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .mist-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: clamp(58px, 9vh, 100px);
+      background: linear-gradient(0deg, var(--paper-base) 0%, rgba(250, 246, 240, 0.55) 45%, rgba(250, 246, 240, 0) 100%);
+      pointer-events: none;
+      z-index: 2;
     }
 
     .event-header {
       text-align: center;
-      margin-bottom: clamp(32px, 5vh, 48px);
       color: #fffdf9;
-    }
-
-    .event-header .w-word {
-      font-size: 12px;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      color: rgba(255, 250, 244, 0.9);
-      margin-bottom: 4px;
-    }
-
-    .event-header .e-word {
-      font-family: var(--font-script);
-      font-size: clamp(44px, 6vw, 60px);
-      color: #fffdf9;
-      line-height: 1;
-      text-shadow: 0 2px 12px rgba(72, 48, 32, 0.24);
-    }
-
-    .event-grid {
-      max-width: 900px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 28px;
+      margin-bottom: clamp(34px, 5vh, 52px);
       position: relative;
       z-index: 3;
     }
 
-    .event-card {
-      background: var(--card-bg);
-      border-radius: 170px 170px 28px 28px;
-      padding: clamp(48px, 7vw, 64px) clamp(24px, 4vw, 40px) clamp(36px, 5vw, 44px);
-      box-shadow: 0 18px 42px rgba(64, 42, 28, 0.22);
-      border: 1px solid rgba(255, 250, 244, 0.65);
-      text-align: center;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      overflow: hidden;
+    .event-header .chapter-kicker {
+      color: rgba(255, 250, 244, 0.9);
     }
 
-    .event-card::after {
+    .event-header .chapter-script {
+      color: #fffdf9;
+      text-shadow: 0 3px 14px rgba(72, 48, 32, 0.25);
+    }
+
+    .event-spread {
+      max-width: 880px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .stationery-card {
+      background: var(--paper-card);
+      border-radius: 170px 170px 26px 26px;
+      padding: clamp(46px, 6.5vw, 62px) clamp(24px, 4vw, 38px) clamp(34px, 5vw, 44px);
+      text-align: center;
+      position: relative;
+      box-shadow: 0 20px 48px rgba(62, 38, 24, 0.22);
+      border: 1px solid rgba(255, 250, 244, 0.8);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      transition: transform 0.6s var(--ease-silk), box-shadow 0.6s ease;
+    }
+
+    .stationery-card::after {
       content: "";
       position: absolute;
       inset: 10px;
-      border-radius: 160px 160px 20px 20px;
-      border: 1px solid rgba(182, 156, 132, 0.28);
+      border-radius: 160px 160px 18px 18px;
+      border: 1px solid rgba(182, 154, 128, 0.34);
       pointer-events: none;
     }
 
-    .event-card-top {
-      position: relative;
-      z-index: 2;
-      width: 100%;
+    .stationery-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 26px 56px rgba(62, 38, 24, 0.28);
+    }
+
+    .event-badge-icon {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: #f5ece2;
+      color: var(--mocha-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(182, 154, 128, 0.4);
     }
 
     .event-title {
@@ -1027,19 +1153,18 @@
       font-size: clamp(32px, 4vw, 40px);
       font-weight: 400;
       color: var(--mocha-deep);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
-    .event-date-row {
+    .event-date-pill {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 18px;
-      margin-bottom: 22px;
-      padding: 10px 22px;
-      border-radius: 14px;
-      background: #f8f3ed;
-      border: 1px solid rgba(215, 197, 178, 0.45);
+      padding: 10px 24px;
+      margin-bottom: 20px;
+      border-top: 1px solid rgba(182, 154, 128, 0.45);
+      border-bottom: 1px solid rgba(182, 154, 128, 0.45);
     }
 
     .event-day-num {
@@ -1047,13 +1172,13 @@
       font-size: 54px;
       font-weight: 500;
       color: var(--mocha-deep);
-      line-height: 1;
+      line-height: 0.95;
     }
 
     .event-date-sep {
       width: 1px;
-      height: 48px;
-      background: #d5c4b4;
+      height: 44px;
+      background: #d5c2b0;
     }
 
     .event-date-detail {
@@ -1070,8 +1195,8 @@
       justify-content: center;
       gap: 7px;
       font-size: 13px;
-      color: var(--text-dark);
-      margin-bottom: 7px;
+      color: var(--mocha-ink);
+      margin-bottom: 6px;
     }
 
     .event-venue {
@@ -1081,15 +1206,10 @@
 
     .event-address {
       font-size: 12.5px;
-      line-height: 1.65;
+      line-height: 1.7;
       color: var(--text-muted);
-      max-width: 320px;
-      margin: 6px auto 22px;
-    }
-
-    .event-card-actions {
-      position: relative;
-      z-index: 2;
+      max-width: 310px;
+      margin: 6px auto 24px;
     }
 
     .btn-maps {
@@ -1104,7 +1224,9 @@
       text-decoration: none;
       font-size: 12px;
       font-weight: 500;
-      transition: all 0.35s var(--ease-silk);
+      position: relative;
+      z-index: 2;
+      transition: all 0.35s var(--ease-bloom);
     }
 
     .btn-maps:hover, .btn-maps:active {
@@ -1114,118 +1236,146 @@
       transform: translateY(-2px);
     }
 
-    /* ==================== 4. RSVP FULL-WIDTH BAND ==================== */
+    /* ==================== 5. RSVP & GIFT — GAYA SURAT KERTAS KATUN ==================== */
     .rsvp-section {
-      background: var(--soft-section);
-      padding: clamp(82px, 11vh, 120px) clamp(18px, 4vw, 40px);
+      padding: clamp(54px, 8vh, 86px) clamp(20px, 5vw, 48px);
       text-align: center;
       position: relative;
-      z-index: 3;
-      overflow: hidden;
+      z-index: 4;
     }
 
-    .rsvp-card {
-      max-width: 680px;
+    .letter-sheet {
+      max-width: 640px;
       margin: 0 auto;
-      background: var(--card-bg);
-      border-radius: 28px;
-      padding: clamp(32px, 5vw, 48px) clamp(22px, 5vw, 48px);
-      box-shadow: 0 16px 40px rgba(74, 49, 34, 0.08);
-      border: 1px solid var(--border-gold);
+      background: rgba(255, 253, 249, 0.94);
+      border-radius: 26px;
+      padding: clamp(34px, 5vw, 52px) clamp(24px, 5vw, 50px);
+      box-shadow: 0 14px 38px rgba(96, 68, 50, 0.08);
+      border: 1px solid var(--border-hair);
+      position: relative;
     }
 
-    .section-serif-title {
-      font-family: var(--font-serif);
-      font-size: clamp(30px, 4vw, 38px);
-      font-weight: 400;
-      color: var(--mocha-deep);
-      margin-bottom: 10px;
+    .letter-sheet::after {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 18px;
+      border: 1px solid rgba(182, 154, 128, 0.2);
+      pointer-events: none;
     }
 
     .section-desc {
-      max-width: 520px;
-      margin: 0 auto 26px;
+      max-width: 490px;
+      margin: 8px auto 28px;
       font-size: 12.5px;
-      line-height: 1.75;
+      line-height: 1.78;
       color: var(--text-muted);
     }
 
     .form-group {
-      margin-bottom: 14px;
+      margin-bottom: 18px;
       text-align: left;
+      position: relative;
+      z-index: 2;
     }
 
     .form-label {
       display: block;
-      font-size: 11px;
-      font-weight: 500;
+      font-size: 10.5px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
       color: var(--text-muted);
       margin-bottom: 6px;
+      font-weight: 500;
     }
 
-    .form-input, .form-select, .form-textarea {
+    /* Input Garis Tinta Halus (Terasa Seperti Menulis di Kartu Undangan) */
+    .ink-input, .ink-select, .ink-textarea {
       width: 100%;
-      padding: 12px 15px;
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
-      background: #ffffff;
+      padding: 11px 4px 10px;
+      border: none;
+      border-bottom: 1.2px solid rgba(148, 116, 91, 0.42);
+      border-radius: 0;
+      background: transparent;
       font-family: var(--font-sans);
-      font-size: 13px;
-      color: var(--text-dark);
+      font-size: 13.5px;
+      color: var(--mocha-ink);
       outline: none;
-      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+      transition: border-color 0.35s ease, background 0.35s ease;
     }
 
-    .form-input:focus, .form-select:focus, .form-textarea:focus {
+    .ink-input:focus, .ink-select:focus, .ink-textarea:focus {
+      border-bottom-color: var(--mocha-deep);
+      background: rgba(244, 236, 226, 0.35);
+    }
+
+    .ink-textarea {
+      resize: vertical;
+      border: 1px solid rgba(148, 116, 91, 0.32);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .ink-textarea:focus {
       border-color: var(--mocha-deep);
-      box-shadow: 0 0 0 3px rgba(107, 76, 59, 0.12);
+      background: #ffffff;
     }
 
     .form-row-2 {
       display: grid;
       grid-template-columns: 1.8fr 1fr;
-      gap: 12px;
-      margin-bottom: 20px;
+      gap: 18px;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 2;
     }
 
     .btn-submit-dark {
       width: 100%;
-      padding: 13px 20px;
-      background: var(--btn-dark);
-      color: #ffffff;
+      padding: 13px 22px;
+      background: var(--mocha-deep);
+      color: #fffdf9;
       border: none;
       border-radius: 999px;
       font-family: var(--font-sans);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 500;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.6px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
-      box-shadow: 0 8px 20px rgba(74, 49, 34, 0.18);
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 10px 24px rgba(107, 75, 58, 0.22);
+      transition: transform 0.3s var(--ease-bloom), background 0.3s ease;
     }
 
     .btn-submit-dark:hover {
-      background: #473226;
-      transform: translateY(-1px);
+      background: #53382a;
+      transform: translateY(-2px);
     }
 
     .btn-submit-dark:active {
-      transform: scale(0.98);
+      transform: scale(0.97);
     }
 
-    /* ==================== 5. WEDDING GIFT FULL-WIDTH BAND ==================== */
+    /* ==================== 6. WEDDING GIFT (FOIL MOCHA CARD) ==================== */
     .gift-section {
-      padding: clamp(54px, 8vh, 84px) clamp(18px, 4vw, 40px);
+      padding: clamp(78px, 11vh, 118px) clamp(20px, 5vw, 48px);
       text-align: center;
       color: #fffdf9;
+      position: relative;
       overflow: hidden;
     }
 
-    .gift-section .section-serif-title,
+    .gift-section .chapter-kicker {
+      color: rgba(255, 250, 244, 0.88);
+    }
+
+    .gift-section .chapter-script,
     .gift-section .section-desc {
       color: #fffdf9;
       position: relative;
@@ -1233,22 +1383,28 @@
     }
 
     #giftList {
-      max-width: 440px;
+      max-width: 430px;
       margin: 0 auto;
+      position: relative;
+      z-index: 3;
     }
 
     .gift-card {
-      position: relative;
-      z-index: 3;
-      background: linear-gradient(135deg, rgba(253, 250, 246, 0.98), rgba(238, 227, 214, 0.96));
+      background: linear-gradient(135deg, #fffdf9 0%, #f4e9dc 55%, #eadac8 100%);
       border-radius: 22px;
       padding: 26px 26px 24px;
       text-align: left;
-      color: var(--text-dark);
-      box-shadow: 0 18px 36px rgba(64, 42, 28, 0.28);
-      border: 1px solid rgba(255, 255, 255, 0.7);
+      color: var(--mocha-ink);
+      box-shadow: 0 20px 42px rgba(58, 36, 22, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.78);
       margin-bottom: 16px;
+      position: relative;
       overflow: hidden;
+      transition: transform 0.55s var(--ease-silk);
+    }
+
+    .gift-card:hover {
+      transform: translateY(-4px) rotate(-0.6deg);
     }
 
     .gift-card::after {
@@ -1258,9 +1414,9 @@
       left: -120%;
       width: 60%;
       height: 100%;
-      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.6), transparent);
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.65), transparent);
       transform: skewX(-20deg);
-      animation: cardShimmer 6.5s ease-in-out infinite;
+      animation: cardShimmer 6.2s ease-in-out infinite;
       pointer-events: none;
     }
 
@@ -1280,24 +1436,23 @@
       width: 38px;
       height: 28px;
       border-radius: 6px;
-      background: linear-gradient(135deg, #dcc4ab, #b9997c);
-      border: 1px solid rgba(107, 76, 59, 0.25);
-      opacity: 0.85;
+      background: linear-gradient(135deg, #dfcab3, #bb9a7c);
+      border: 1px solid rgba(107, 75, 58, 0.25);
     }
 
     .gift-bank-name {
       font-size: 22px;
       font-weight: 700;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.5px;
       color: var(--mocha-deep);
     }
 
     .gift-holder {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      letter-spacing: 1px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
-      color: var(--text-dark);
+      color: var(--mocha-ink);
       margin-bottom: 6px;
     }
 
@@ -1327,49 +1482,33 @@
       font-size: 12px;
       font-weight: 500;
       cursor: pointer;
-      transition: background 0.3s ease, transform 0.25s ease;
+      transition: background 0.3s ease, transform 0.25s var(--ease-bloom);
     }
 
     .btn-copy:hover {
       background: #4e3528;
-      transform: translateY(-1px);
+      transform: translateY(-2px);
     }
 
-    .btn-copy:active {
-      transform: scale(0.96);
-    }
-
-    /* ==================== 6. FRIENDS WISHES FULL-WIDTH BAND ==================== */
+    /* ==================== 7. FRIENDS WISHES (PAPAN KARTU UCAPAN) ==================== */
     .wishes-section {
-      background: var(--soft-section);
-      padding: clamp(50px, 7vh, 80px) clamp(18px, 4vw, 40px) clamp(56px, 8vh, 86px);
+      padding: clamp(54px, 8vh, 88px) clamp(20px, 5vw, 48px);
       position: relative;
-      z-index: 3;
-      overflow: hidden;
+      z-index: 4;
     }
 
-    .wishes-card {
-      max-width: 820px;
+    .wishes-wrap {
+      max-width: 780px;
       margin: 0 auto;
-      background: var(--card-bg);
-      border-radius: 28px;
-      padding: clamp(32px, 5vw, 48px) clamp(22px, 5vw, 48px);
-      box-shadow: 0 16px 40px rgba(74, 49, 34, 0.08);
-      border: 1px solid var(--border-gold);
-      overflow: hidden;
-    }
-
-    .wishes-title {
-      font-family: var(--font-script);
-      font-size: clamp(38px, 5vw, 48px);
-      text-align: center;
-      color: var(--mocha-deep);
-      margin-bottom: 24px;
-      font-weight: 400;
+      background: rgba(255, 253, 249, 0.94);
+      border-radius: 26px;
+      padding: clamp(34px, 5vw, 52px) clamp(24px, 5vw, 50px);
+      box-shadow: 0 14px 38px rgba(96, 68, 50, 0.08);
+      border: 1px solid var(--border-hair);
     }
 
     .wish-submit-row {
-      margin-top: 12px;
+      margin-top: 14px;
       text-align: right;
     }
 
@@ -1377,45 +1516,43 @@
       background: var(--mocha-deep);
       color: #ffffff;
       border: none;
-      padding: 10px 24px;
+      padding: 10px 26px;
       border-radius: 999px;
       font-size: 12.5px;
       font-weight: 500;
       font-family: var(--font-sans);
       cursor: pointer;
-      transition: transform 0.25s ease, background 0.3s ease;
+      transition: transform 0.25s var(--ease-bloom), background 0.3s ease;
     }
 
     .btn-wish-send:hover {
       background: #4e3528;
-    }
-
-    .btn-wish-send:active {
-      transform: scale(0.96);
+      transform: translateY(-1px);
     }
 
     .wishes-count {
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.6px;
       text-transform: uppercase;
-      color: var(--text-dark);
-      margin: 28px 0 12px;
+      color: var(--mocha-ink);
+      margin: 28px 0 14px;
       padding-bottom: 10px;
-      border-bottom: 1.5px solid var(--mocha-deep);
+      border-bottom: 1px solid rgba(107, 75, 58, 0.3);
     }
 
     .wishes-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 12px;
+      gap: 14px;
     }
 
     .wishes-empty {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 24px 12px 10px;
-      font-size: 12.5px;
+      padding: 24px 12px 8px;
+      font-family: var(--font-serif);
+      font-size: 15.5px;
       font-style: italic;
       color: var(--text-muted);
       line-height: 1.6;
@@ -1426,26 +1563,26 @@
     }
 
     .wish-item {
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: #f9f5f0;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: #faf5ee;
       border: 1px solid #eadfd4;
     }
 
     .wish-item.new-wish {
-      animation: wishPopIn 1.05s var(--ease-silk) forwards;
+      animation: wishPopIn 1s var(--ease-bloom) forwards;
     }
 
     @keyframes wishPopIn {
-      from { opacity: 0; transform: translateY(-12px) scale(0.98); filter: blur(4px); }
-      to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+      from { opacity: 0; transform: translateY(-14px) scale(0.95) rotate(-1.5deg); filter: blur(4px); }
+      to { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); filter: blur(0); }
     }
 
     .wish-header {
       display: flex;
       align-items: baseline;
       gap: 8px;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
       flex-wrap: wrap;
     }
 
@@ -1462,8 +1599,8 @@
 
     .wish-text {
       font-size: 12.5px;
-      line-height: 1.65;
-      color: var(--text-dark);
+      line-height: 1.68;
+      color: var(--mocha-ink);
       white-space: pre-line;
     }
 
@@ -1485,7 +1622,7 @@
       background: #fbf3f0;
     }
 
-    /* ==================== 7. CLOSING FOOTER FULL-WIDTH ==================== */
+    /* ==================== 8. PENUTUP / FOOTER ROMANTIS ==================== */
     .closing-section {
       padding: clamp(92px, 13vh, 136px) clamp(24px, 5vw, 48px) clamp(76px, 11vh, 112px);
       text-align: center;
@@ -1496,12 +1633,11 @@
 
     .closing-watermark {
       position: absolute;
-      top: 50%;
+      top: 52%;
       left: 50%;
       transform: translate(-50%, -50%);
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: clamp(130px, 24vw, 310px);
+      font-family: var(--font-script);
+      font-size: clamp(140px, 26vw, 340px);
       color: rgba(255, 250, 244, 0.055);
       white-space: nowrap;
       pointer-events: none;
@@ -1512,20 +1648,22 @@
     .closing-inner {
       position: relative;
       z-index: 3;
-      max-width: 600px;
+      max-width: 580px;
       margin: 0 auto;
     }
 
     .closing-text {
-      font-size: clamp(12.5px, 1.4vw, 14px);
-      line-height: 1.85;
-      color: rgba(255, 250, 244, 0.94);
-      margin-bottom: 24px;
+      font-family: var(--font-serif);
+      font-size: clamp(15px, 1.8vw, 18px);
+      font-style: italic;
+      line-height: 1.82;
+      color: rgba(255, 250, 244, 0.95);
+      margin-bottom: 26px;
     }
 
     .closing-sub {
-      font-size: 12px;
-      letter-spacing: 1.5px;
+      font-size: 11px;
+      letter-spacing: 2.4px;
       text-transform: uppercase;
       margin-bottom: 6px;
       color: rgba(255, 250, 244, 0.88);
@@ -1533,311 +1671,305 @@
 
     .closing-names {
       font-family: var(--font-script);
-      font-size: clamp(46px, 6vw, 68px);
+      font-size: clamp(50px, 7vw, 76px);
       font-weight: 400;
-      margin-bottom: 22px;
-      text-shadow: 0 3px 14px rgba(72, 48, 32, 0.24);
+      margin-bottom: 18px;
+      text-shadow: 0 3px 14px rgba(72, 48, 32, 0.25);
     }
 
     .monogram {
-      width: 56px;
-      height: 56px;
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 250, 244, 0.78);
+      border: 1px solid rgba(255, 250, 244, 0.8);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-family: var(--font-serif);
       font-size: 18px;
       letter-spacing: 1px;
-      margin-bottom: 16px;
+      margin: 8px 0 16px;
       background: rgba(255, 250, 244, 0.08);
       animation: monogramFloat 5.5s ease-in-out infinite;
     }
 
     @keyframes monogramFloat {
-      0%, 100% { transform: translateY(0); box-shadow: 0 0 0 0 rgba(255,250,244,0.2); }
-      50% { transform: translateY(-4px); box-shadow: 0 0 18px 2px rgba(255,250,244,0.22); }
+      0%, 100% { transform: translateY(0); box-shadow: 0 0 0 0 rgba(255,250,244,0.22); }
+      50% { transform: translateY(-5px); box-shadow: 0 0 22px 3px rgba(255,250,244,0.24); }
     }
 
     .copyright {
       font-size: 11.5px;
-      color: rgba(255, 250, 244, 0.88);
+      color: rgba(255, 250, 244, 0.86);
       line-height: 1.7;
     }
 
-    /* ==================== RESPONSIVE BREAKPOINTS (FULL-WIDTH SEAMLESS) ==================== */
-    /* Tablet, Mobile Desktop Site Mode, & Laptop (>= 768px) */
+    /* ==================== RESPONSIVE ORGANIK (HP, TABLET, LAPTOP) ==================== */
     @media (min-width: 768px) {
-      .floating-nav {
+      .chapter-dots {
         display: flex;
       }
 
-      .hero-section {
-        padding-top: clamp(92px, 13vh, 136px);
+      .cover-names .c-part {
+        display: inline-block;
+      }
+
+      .cover-names .amp {
+        display: inline-block;
+        margin: 0 14px;
+        vertical-align: middle;
       }
 
       .hero-names .name-break {
         display: none;
       }
 
-      .cover-names span {
-        display: inline-block !important;
+      /* Offset gelombang organik pada lingkaran countdown di layar lebar */
+      .cd-ring:nth-child(2),
+      .cd-ring:nth-child(4) {
+        margin-top: 18px;
       }
 
-      .cover-names .amp {
-        margin: 0 14px;
-      }
-
-      .floral-wrap.couple-tl {
-        opacity: 0.68;
-      }
-
-      .floral-wrap.couple-br {
-        opacity: 0.72;
-      }
-
-      /* Profil Mempelai 2 Kolom Simetris Elegan */
-      .couple-card {
+      /* Mempelai asimetris editorial (tinggi sedikit berbeda agar tidak kaku!) */
+      .couple-editorial {
         grid-template-columns: 1fr auto 1fr;
-        gap: 32px;
+        gap: 28px;
+        align-items: start;
       }
 
-      .person-block.groom-block {
-        text-align: right;
+      .couple-person.bride-card {
+        margin-top: 44px;
       }
 
-      .person-block.bride-block {
-        text-align: left;
+      .couple-ampersand {
+        align-self: center;
       }
 
-      .couple-divider {
-        flex-direction: column;
-        gap: 10px;
-        height: 100%;
-      }
-
-      .couple-divider .div-line {
-        width: 1px;
-        height: 54px;
-      }
-
-      /* Akad & Resepsi Side-by-Side */
-      .event-grid {
+      /* Event cards berdampingan dengan sedikit tangga organik */
+      .event-spread {
         grid-template-columns: repeat(2, 1fr);
-        gap: 32px;
+        gap: 36px;
+        align-items: start;
       }
 
-      /* Ucapan 2 Kolom Saat Sudah Lebih Dari 1 Ucapan */
+      .stationery-card.resepsi-card {
+        margin-top: 32px;
+      }
+
       .wishes-grid {
         grid-template-columns: repeat(2, 1fr);
       }
 
       .music-toggle {
-        right: 26px;
-        bottom: 26px;
+        right: 24px;
+        bottom: 24px;
         width: 46px;
         height: 46px;
       }
     }
 
-    /* Khusus Mobile Portrait (< 768px) */
-    @media (max-width: 767px) {
-      .person-block.groom-block {
-        text-align: center;
-      }
-
-      .person-block.bride-block {
-        text-align: center;
-      }
-
-      .hero-arch-frame {
-        border-radius: 190px 190px 24px 24px;
-      }
-
-      .event-card {
-        border-radius: 130px 130px 24px 24px;
-      }
-    }
-
-    /* Proteksi Layar Pendek / Landscape HP (<= 620px height) */
     @media (max-height: 620px) {
       #cover {
-        justify-content: center;
-        padding: 18px 24px;
+        padding: 16px 20px;
       }
 
       .cover-card {
-        gap: 12px;
+        gap: 10px;
       }
 
-      #cover .dove-ornament {
-        width: 52px;
-        margin-bottom: 4px;
+      .cover-dove {
+        width: 50px;
+        margin-bottom: 2px;
       }
 
       .cover-names {
-        font-size: clamp(30px, 7.5vh, 46px);
-        line-height: 1.04;
+        font-size: clamp(38px, 8.8vh, 58px);
       }
 
+      .cover-names .c-part,
       .cover-names .amp {
         display: inline-block;
-        margin: 0 10px;
+        margin: 0 8px;
       }
 
       .cover-date-tag {
-        padding-top: 8px;
-        font-size: 11px;
+        font-size: 12px;
+        margin-top: 2px;
       }
 
-      .cover-guest-box {
-        padding: 9px 22px;
+      .cover-guest-wrap {
+        padding: 7px 18px;
       }
 
       .guest-name-display {
-        font-size: 17px;
+        font-size: 18px;
       }
 
       .btn-open {
-        padding: 10px 24px;
-        font-size: 12.5px;
+        padding: 9px 22px;
+        font-size: 11.5px;
       }
 
       .floral-cover-tl,
       .floral-cover-br {
-        width: clamp(104px, 16vw, 150px);
+        width: clamp(96px, 15vw, 145px);
         opacity: 0.72;
       }
 
-      .cover-frame {
-        inset: 10px;
-        border-radius: 18px;
+      .cover-arch-svg {
+        opacity: 0.35;
       }
     }
 
-    /* ==================== SISTEM ANIMASI SCROLL 2 ARAH (ULTRA-HALUS) ==================== */
-    [data-anim],
-    [data-anim-card] {
+    /* =========================================================================
+       KOREOGRAFI ANIMASI BERVARIASI (7 JENIS BERBEDA — MASUK & KELUAR 2 ARAH)
+       1. curtain-up  : Teks terungkap halus lewat clip-path seperti kredit film
+       2. spread-in   : Huruf merenggang elegan dari rapat ke lega
+       3. bloom       : Mekar seperti kelopak (scale + rotasi lembut + kurva bloom)
+       4. unfold-l    : Kertas meluncur & menegak halus dari kiri (-4deg -> 0deg)
+       5. unfold-r    : Kertas meluncur & menegak halus dari kanan (+4deg -> 0deg)
+       6. float-rise  : Melayang naik lembut dengan blur hilang
+       7. draw-svg    : Garis ornamen SVG menggambar dirinya sendiri
+       ========================================================================= */
+    [data-anim] {
       opacity: 0;
-      will-change: transform, opacity, filter;
+      will-change: transform, opacity, filter, clip-path;
       transition:
-        transform 0.98s var(--ease-exit) 0ms,
-        opacity 0.88s ease 0ms,
-        filter 0.88s ease 0ms;
+        transform 0.95s var(--ease-exit) 0ms,
+        opacity 0.85s ease 0ms,
+        filter 0.85s ease 0ms,
+        clip-path 0.85s var(--ease-exit) 0ms,
+        letter-spacing 0.95s ease 0ms;
     }
 
-    [data-anim="fade-up"],
-    [data-anim-card="fade-up"] {
-      transform: translate3d(0, 24px, 0);
+    /* 1. Curtain Up (Clip-Path Mask Reveal) */
+    [data-anim="curtain-up"] {
+      clip-path: inset(0 0 100% 0);
+      transform: translate3d(0, 26px, 0);
     }
 
-    [data-anim="fade-down"] {
-      transform: translate3d(0, -18px, 0);
-    }
-
-    [data-anim="fade-left"],
-    [data-anim-card="fade-left"] {
-      transform: translate3d(26px, 0, 0);
-    }
-
-    [data-anim="fade-right"],
-    [data-anim-card="fade-right"] {
-      transform: translate3d(-26px, 0, 0);
-    }
-
-    [data-anim="zoom-in"] {
-      transform: scale(0.9) translate3d(0, 10px, 0);
-    }
-
-    [data-anim="blur-up"] {
-      transform: translate3d(0, 18px, 0) scale(0.98);
-      filter: blur(5px);
-    }
-
-    [data-anim="flip-up"],
-    [data-anim-card="flip-up"] {
-      transform: perspective(1000px) rotateX(8deg) translate3d(0, 24px, 0) scale(0.98);
-      transform-origin: top center;
-    }
-
-    [data-anim="scale-x"] {
-      transform: scaleX(0);
-    }
-
-    [data-anim="scale-y"] {
-      transform: scaleY(0);
-    }
-
-    [data-anim].in-view {
-      opacity: 1;
-      transform: translate3d(0, 0, 0) scale(1) rotateX(0deg);
-      filter: blur(0);
-      transition:
-        transform 1.35s var(--ease-silk) var(--delay, 0ms),
-        opacity 1.15s ease var(--delay, 0ms),
-        filter 1.15s ease var(--delay, 0ms);
-    }
-
-    [data-anim-card].in-view {
-      opacity: 1;
-      transform: translate3d(0, 0, 0) scale(1) rotateX(0deg);
-      filter: blur(0);
-      transition:
-        transform 1.45s var(--ease-silk) var(--delay, 0ms),
-        opacity 1.2s ease var(--delay, 0ms),
-        filter 1.2s ease var(--delay, 0ms);
-    }
-
-    [data-anim="fade-up"].out-top,
-    [data-anim="fade-down"].out-top,
-    [data-anim-card="fade-up"].out-top {
-      opacity: 0;
-      transform: translate3d(0, -22px, 0) scale(0.97);
-      filter: blur(3.5px);
-    }
-
-    [data-anim="blur-up"].out-top {
-      opacity: 0;
-      transform: translate3d(0, -20px, 0) scale(0.96);
-      filter: blur(5px);
-    }
-
-    [data-anim="fade-left"].out-top,
-    [data-anim-card="fade-left"].out-top {
-      opacity: 0;
-      transform: translate3d(22px, -12px, 0);
-      filter: blur(3.5px);
-    }
-
-    [data-anim="fade-right"].out-top,
-    [data-anim-card="fade-right"].out-top {
-      opacity: 0;
-      transform: translate3d(-22px, -12px, 0);
-      filter: blur(3.5px);
-    }
-
-    [data-anim="zoom-in"].out-top {
-      opacity: 0;
-      transform: scale(0.9) translate3d(0, -14px, 0);
-      filter: blur(3.5px);
-    }
-
-    [data-anim="flip-up"].out-top,
-    [data-anim-card="flip-up"].out-top {
-      opacity: 0;
-      transform: perspective(1000px) rotateX(-7deg) translate3d(0, -20px, 0) scale(0.98);
+    /* 2. Spread In (Letter-Spacing Reveal) */
+    [data-anim="spread-in"] {
+      letter-spacing: 0px;
+      transform: translate3d(0, 12px, 0);
       filter: blur(3px);
     }
 
-    [data-anim="scale-x"].out-top {
-      opacity: 0;
-      transform: scaleX(0);
+    /* 3. Bloom (Floral Petal Bloom) */
+    [data-anim="bloom"] {
+      transform: scale(0.76) rotate(-7deg) translate3d(0, 14px, 0);
+      filter: blur(4px);
     }
 
-    [data-anim="scale-y"].out-top {
+    /* 4. Unfold Left (Paper Settle dari Kiri) */
+    [data-anim="unfold-l"] {
+      transform: translate3d(-34px, 28px, 0) rotate(-3.5deg) scale(0.96);
+      filter: blur(4px);
+    }
+
+    /* 5. Unfold Right (Paper Settle dari Kanan) */
+    [data-anim="unfold-r"] {
+      transform: translate3d(34px, 28px, 0) rotate(3.5deg) scale(0.96);
+      filter: blur(4px);
+    }
+
+    /* 6. Float Rise (Melayang Halus) */
+    [data-anim="float-rise"] {
+      transform: translate3d(0, 26px, 0) scale(0.98);
+      filter: blur(5px);
+    }
+
+    /* 7. Glide Left / Right */
+    [data-anim="glide-l"] {
+      transform: translate3d(30px, 0, 0);
+      filter: blur(3px);
+    }
+
+    [data-anim="glide-r"] {
+      transform: translate3d(-30px, 0, 0);
+      filter: blur(3px);
+    }
+
+    /* 8. Draw SVG */
+    [data-anim="draw-svg"] {
       opacity: 0;
-      transform: scaleY(0);
+      transform: scale(0.94);
+    }
+
+    /* ==================== STATE MASUK (.in-view) ==================== */
+    [data-anim].in-view {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+      filter: blur(0);
+      clip-path: inset(0 0 0 0);
+      transition:
+        transform 1.35s var(--ease-silk) var(--delay, 0ms),
+        opacity 1.15s ease var(--delay, 0ms),
+        filter 1.15s ease var(--delay, 0ms),
+        clip-path 1.35s var(--ease-silk) var(--delay, 0ms),
+        letter-spacing 1.4s var(--ease-silk) var(--delay, 0ms);
+    }
+
+    [data-anim="bloom"].in-view {
+      transition-timing-function: var(--ease-bloom), ease, ease, ease, ease;
+    }
+
+    [data-anim="spread-in"].in-view {
+      letter-spacing: var(--spread-to, 4px);
+    }
+
+    /* ==================== STATE KELUAR LEWAT ATAS (.out-top) ==================== */
+    [data-anim="curtain-up"].out-top {
+      opacity: 0;
+      clip-path: inset(100% 0 0 0);
+      transform: translate3d(0, -18px, 0);
+    }
+
+    [data-anim="spread-in"].out-top {
+      opacity: 0;
+      transform: translate3d(0, -16px, 0);
+      filter: blur(4px);
+    }
+
+    [data-anim="bloom"].out-top {
+      opacity: 0;
+      transform: scale(0.84) rotate(6deg) translate3d(0, -18px, 0);
+      filter: blur(4px);
+    }
+
+    [data-anim="unfold-l"].out-top {
+      opacity: 0;
+      transform: translate3d(-24px, -22px, 0) rotate(2.5deg) scale(0.97);
+      filter: blur(4px);
+    }
+
+    [data-anim="unfold-r"].out-top {
+      opacity: 0;
+      transform: translate3d(24px, -22px, 0) rotate(-2.5deg) scale(0.97);
+      filter: blur(4px);
+    }
+
+    [data-anim="float-rise"].out-top {
+      opacity: 0;
+      transform: translate3d(0, -24px, 0) scale(0.97);
+      filter: blur(5px);
+    }
+
+    [data-anim="glide-l"].out-top {
+      opacity: 0;
+      transform: translate3d(24px, -12px, 0);
+      filter: blur(3px);
+    }
+
+    [data-anim="glide-r"].out-top {
+      opacity: 0;
+      transform: translate3d(-24px, -12px, 0);
+      filter: blur(3px);
+    }
+
+    [data-anim="draw-svg"].out-top {
+      opacity: 0;
+      transform: scale(0.94) translate3d(0, -14px, 0);
     }
 
     /* ==================== TOAST NOTIFIKASI ==================== */
@@ -1887,7 +2019,7 @@
       border-radius: 18px;
       padding: 24px 20px;
       box-shadow: 0 8px 28px rgba(74, 49, 34, 0.08);
-      border: 1px solid var(--border-soft);
+      border: 1px solid #dfd3c7;
     }
 
     .admin-box h2 {
@@ -1904,9 +2036,25 @@
       line-height: 1.6;
     }
 
+    .form-input, .form-textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #dfd3c7;
+      border-radius: 10px;
+      background: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--mocha-ink);
+      outline: none;
+    }
+
+    .form-input:focus, .form-textarea:focus {
+      border-color: var(--mocha-deep);
+    }
+
     .admin-template-details {
       margin: 14px 0 18px;
-      border: 1px solid var(--border-soft);
+      border: 1px solid #dfd3c7;
       border-radius: 10px;
       background: #faf6f1;
       padding: 10px 12px;
@@ -2061,7 +2209,7 @@
 
     .generated-item strong {
       font-size: 13.5px;
-      color: var(--text-dark);
+      color: var(--mocha-ink);
       word-break: break-word;
     }
 
@@ -2127,34 +2275,32 @@
 </head>
 <body class="locked">
 
-  <!-- Garis Progress Scroll Full-Width -->
+  <!-- Garis Progress Scroll Tipis -->
   <div id="scrollProgress" class="scroll-progress">
     <div id="scrollProgressBar" class="scroll-progress-bar"></div>
   </div>
 
-  <!-- Navigasi Pill Melayang (Desktop & Tablet) -->
-  <nav id="floatingNav" class="floating-nav" aria-label="Navigasi Undangan">
-    <a href="#hero" class="nav-brand">H &amp; A</a>
-    <a href="#ayat">Ayat</a>
-    <a href="#mempelai">Mempelai</a>
-    <a href="#acara">Acara</a>
-    <a href="#rsvp">RSVP</a>
-    <a href="#hadiah">Hadiah</a>
-    <a href="#ucapan">Ucapan</a>
+  <!-- Indikator Bab Berlian Halus di Tepi Kanan (Hanya Desktop/Tablet) -->
+  <nav id="chapterDots" class="chapter-dots" aria-label="Bab Undangan">
+    <a href="#hero" class="chapter-dot" data-label="Pembuka" aria-label="Pembuka"></a>
+    <a href="#ayat" class="chapter-dot" data-label="Doa &amp; Tanggal" aria-label="Doa dan Tanggal"></a>
+    <a href="#mempelai" class="chapter-dot" data-label="Mempelai" aria-label="Mempelai"></a>
+    <a href="#acara" class="chapter-dot" data-label="Acara" aria-label="Acara"></a>
+    <a href="#rsvp" class="chapter-dot" data-label="Kehadiran" aria-label="Kehadiran"></a>
+    <a href="#hadiah" class="chapter-dot" data-label="Tanda Kasih" aria-label="Tanda Kasih"></a>
+    <a href="#ucapan" class="chapter-dot" data-label="Ucapan" aria-label="Ucapan"></a>
   </nav>
 
-  <!-- Partikel Cahaya Champagne -->
-  <div id="ambientParticles" class="ambient-particles" aria-hidden="true"></div>
+  <!-- Kelopak Bunga Melayang Organik -->
+  <div id="petalLayer" class="petal-layer" aria-hidden="true"></div>
 
-  <!-- SVG Template Ornamen Botanical Watercolor Mocha-Cream-Blush & Merpati Hati -->
+  <!-- SVG Template Ornamen Botanical & Merpati -->
   <svg style="display:none" aria-hidden="true">
     <symbol id="mocha-floral-cluster" viewBox="0 0 240 240">
-      <!-- Ranting Utama & Cabang Halus -->
       <path d="M126 226 C100 176, 68 122, 42 54" stroke="#7d5c44" stroke-width="2" fill="none" opacity="0.65" stroke-linecap="round"/>
       <path d="M108 186 C140 162, 174 134, 198 86" stroke="#85634b" stroke-width="1.6" fill="none" opacity="0.58" stroke-linecap="round"/>
       <path d="M74 130 C52 134, 28 148, 12 172" stroke="#8b6950" stroke-width="1.4" fill="none" opacity="0.55" stroke-linecap="round"/>
 
-      <!-- Daun Watercolor Warm Taupe, Tan, & Champagne -->
       <ellipse cx="44" cy="72" rx="13" ry="29" transform="rotate(-34 44 72)" fill="#b99c80" opacity="0.78"/>
       <ellipse cx="26" cy="116" rx="12" ry="26" transform="rotate(-56 26 116)" fill="#9c7a5f" opacity="0.72"/>
       <ellipse cx="64" cy="154" rx="13" ry="27" transform="rotate(28 64 154)" fill="#cdb69f" opacity="0.78"/>
@@ -2163,18 +2309,15 @@
       <ellipse cx="192" cy="168" rx="11" ry="24" transform="rotate(58 192 168)" fill="#bea48b" opacity="0.7"/>
       <ellipse cx="96" cy="48" rx="10" ry="22" transform="rotate(-12 96 48)" fill="#cbb39a" opacity="0.72"/>
 
-      <!-- Garis Tulang Daun Tipis -->
       <path d="M36 52 L52 90" stroke="#785841" stroke-width="0.9" opacity="0.4"/>
       <path d="M164 108 L186 144" stroke="#6f503a" stroke-width="0.9" opacity="0.38"/>
 
-      <!-- Titik Berry Terracotta & Gold Halus -->
       <circle cx="52" cy="36" r="3.4" fill="#a86457" opacity="0.82"/>
       <circle cx="63" cy="44" r="2.6" fill="#bd7d70" opacity="0.78"/>
       <circle cx="44" cy="46" r="2.1" fill="#a86457" opacity="0.7"/>
       <circle cx="198" cy="84" r="3.2" fill="#a86457" opacity="0.8"/>
       <circle cx="206" cy="96" r="2.4" fill="#c79578" opacity="0.78"/>
 
-      <!-- Bunga Mawar Utama Cream-Ivory-Blush Berlapis -->
       <g transform="translate(108 112)">
         <circle cx="0" cy="0" r="42" fill="#efe2d4" opacity="0.65"/>
         <ellipse cx="-22" cy="-14" rx="26" ry="20" transform="rotate(-28 -22 -14)" fill="#fffaf5" opacity="0.95"/>
@@ -2189,7 +2332,6 @@
         <path d="M-13 -4 C-9 -17, 11 -17, 14 -3 C17 11, -9 16, -11 2 C-13 -7, 6 -9, 6 0" stroke="#c8a790" stroke-width="1.8" fill="none" stroke-linecap="round"/>
       </g>
 
-      <!-- Bunga Kedua Warm Ivory & Dusty Peach -->
       <g transform="translate(154 178) scale(0.8)">
         <circle cx="0" cy="0" r="38" fill="#ede0d2" opacity="0.7"/>
         <ellipse cx="-18" cy="-13" rx="23" ry="18" transform="rotate(-25 -18 -13)" fill="#fffaf5" opacity="0.95"/>
@@ -2200,7 +2342,6 @@
         <path d="M-11 -3 C-6 -14, 10 -14, 12 -2 C14 9, -7 13, -8 1" stroke="#c3a58d" stroke-width="1.8" fill="none" stroke-linecap="round"/>
       </g>
 
-      <!-- Kuncup Kecil Blush Cream -->
       <g transform="translate(72 64) scale(0.48)">
         <ellipse cx="-12" cy="-8" rx="20" ry="16" transform="rotate(-25 -12 -8)" fill="#fffaf5"/>
         <ellipse cx="12" cy="-6" rx="20" ry="16" transform="rotate(25 12 -6)" fill="#f5e3d6"/>
@@ -2209,7 +2350,6 @@
       </g>
     </symbol>
 
-    <!-- Ornamen Merpati & Hati -->
     <symbol id="love-doves" viewBox="0 0 120 46">
       <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
         <path d="M12 10 C22 8, 34 12, 42 22 C45 26, 48 25, 50 23"/>
@@ -2228,7 +2368,7 @@
     <source id="musicSource" src="./music.mp3" type="audio/mpeg" />
   </audio>
 
-  <!-- Tombol Play/Pause Musik (Pojok Kanan Bawah — Aman Dari Teks & Bunga) -->
+  <!-- Tombol Play/Pause Musik -->
   <button id="musicBtn" class="music-toggle" aria-label="Putar/Jeda Musik" title="Musik Latar">
     <svg id="iconPause" width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
       <rect x="6" y="4" width="4" height="16" rx="1"></rect>
@@ -2239,10 +2379,15 @@
     </svg>
   </button>
 
-  <!-- ==================== SAMPUL PEMBUKA FULL-CANVAS ==================== -->
-  <section id="cover" class="mocha-texture">
-    <div class="cover-frame" aria-hidden="true"></div>
+  <!-- ==================== SAMPUL PEMBUKA ORGANIK ==================== -->
+  <section id="cover" class="mocha-wash">
     <div class="cover-watermark" aria-hidden="true">H&amp;A</div>
+
+    <!-- Bingkai Lengkung SVG yang Menggambar Dirinya Sendiri -->
+    <svg class="cover-arch-svg" viewBox="0 0 500 680" preserveAspectRatio="none" aria-hidden="true">
+      <path class="cover-arch-path" d="M 24 656 L 24 235 A 226 215 0 0 1 476 235 L 476 656 Z"/>
+      <path class="cover-arch-inner" d="M 36 644 L 36 238 A 214 203 0 0 1 464 238 L 464 644 Z"/>
+    </svg>
 
     <svg class="floral floral-cover-tl" viewBox="0 0 240 240" aria-hidden="true">
       <use href="#mocha-floral-cluster"></use>
@@ -2250,19 +2395,19 @@
 
     <div class="cover-card">
       <div>
-        <svg class="dove-ornament cover-anim d1" viewBox="0 0 120 46" aria-hidden="true">
+        <svg class="cover-dove cover-anim d1" viewBox="0 0 120 46" aria-hidden="true">
           <use href="#love-doves"></use>
         </svg>
-        <p class="label-wedding cover-anim d1">The Wedding Of</p>
+        <p class="label-wedding cover-spread">The Wedding Of</p>
         <h1 class="cover-names">
-          <span id="coverGroom" class="cover-anim d2" style="display:block">HOLIL</span>
+          <span id="coverGroom" class="c-part cover-anim d2">Holil</span>
           <span class="amp cover-anim d3">&amp;</span>
-          <span id="coverBride" class="cover-anim d4" style="display:block">ALIYA</span>
+          <span id="coverBride" class="c-part cover-anim d4">Aliya</span>
         </h1>
-        <p class="cover-date-tag cover-anim d4">Minggu, 24 Januari 2027</p>
+        <p class="cover-date-tag cover-anim d4">24 &middot; 01 &middot; 2027</p>
       </div>
 
-      <div class="cover-guest-box cover-anim d5">
+      <div class="cover-guest-wrap cover-anim d5">
         <p class="guest-greeting">Kepada Yth. Bapak/Ibu/Saudara/i</p>
         <div id="guestName" class="guest-name-display">Tamu Undangan</div>
       </div>
@@ -2283,72 +2428,90 @@
     </svg>
   </section>
 
-  <!-- ==================== KONTEN UTAMA FULL-WIDTH SEAMLESS ==================== -->
+  <!-- ==================== KONTEN UTAMA UNDANGAN ORGANIK ==================== -->
   <main id="mainWrapper" class="invitation-wrapper">
 
-    <!-- 1. HERO FULL-WIDTH -->
-    <section id="hero" class="hero-section mocha-texture">
-      <div class="floral-wrap hero-tl" data-anim="fade-right" data-delay="180">
-        <svg class="floral floral-rot-tl" viewBox="0 0 240 240">
+    <!-- 1. HERO DREAMY (TANPA NAVBAR KAKU, FADE KABUT KE KERTAS) -->
+    <section id="hero" class="hero-section mocha-wash">
+      <div class="floral-corner hero-tl" data-parallax="0.16" data-anim="bloom" data-delay="180">
+        <svg class="floral sway-tl" viewBox="0 0 240 240">
           <use href="#mocha-floral-cluster"></use>
         </svg>
       </div>
-      <div class="floral-wrap hero-tr" data-anim="fade-left" data-delay="180">
-        <svg class="floral floral-rot-tr" viewBox="0 0 240 240">
+      <div class="floral-corner hero-tr" data-parallax="0.12" data-anim="bloom" data-delay="260">
+        <svg class="floral sway-tr" viewBox="0 0 240 240">
           <use href="#mocha-floral-cluster"></use>
         </svg>
       </div>
 
-      <div class="section-inner">
-        <div class="hero-arch-frame" data-anim-card="zoom-in" data-delay="80">
-          <div class="hero-header">
-            <svg class="dove-ornament" viewBox="0 0 120 46" data-anim="zoom-in" data-delay="120" aria-hidden="true">
-              <use href="#love-doves"></use>
-            </svg>
-            <p class="label-wedding" style="margin-bottom:8px" data-anim="fade-down" data-delay="200">The Wedding Of</p>
-            <h2 class="hero-names">
-              <span id="heroGroom" class="name-line" data-anim="fade-right" data-delay="300">HOLIL</span>
-              <span class="name-line hero-amp" data-anim="zoom-in" data-delay="420">&amp;</span><br class="name-break" />
-              <span id="heroBride" class="name-line" data-anim="fade-left" data-delay="520">ALIYA</span>
-            </h2>
-            <p id="heroDate" class="hero-date" data-anim="blur-up" data-delay="640">MINGGU, 24 JANUARI 2027</p>
-            <div class="scroll-hint" data-anim="fade-up" data-delay="780">
-              <div class="scroll-hint-inner">
-                <span>Scroll</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M6 9l6 6 6-6"></path>
-                </svg>
-              </div>
-            </div>
-          </div>
+      <div class="hero-center">
+        <svg class="hero-dove draw-svg" viewBox="0 0 120 46" data-anim="draw-svg" data-delay="100" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 10 C22 8, 34 12, 42 22 C45 26, 48 25, 50 23"/>
+            <path d="M18 11 C20 22, 26 30, 38 30 C44 30, 48 27, 50 23"/>
+            <path d="M14 26 L26 24 M19 32 L29 28"/>
+            <path d="M60 36 C54 31, 51 26, 54 22 C56 19, 59 21, 60 24 C61 21, 64 19, 66 22 C69 26, 66 31, 60 36 Z"/>
+            <path d="M108 10 C98 8, 86 12, 78 22 C75 26, 72 25, 70 23"/>
+            <path d="M102 11 C100 22, 94 30, 82 30 C76 30, 72 27, 70 23"/>
+            <path d="M106 26 L94 24 M101 32 L91 28"/>
+          </g>
+        </svg>
+        <p class="hero-eyebrow" data-anim="spread-in" data-spread="4.5px" data-delay="160">The Wedding Of</p>
+        <h2 class="hero-names">
+          <span id="heroGroom" class="name-word" data-anim="curtain-up" data-delay="280">Holil</span>
+          <span class="name-word hero-amp" data-anim="bloom" data-delay="420">&amp;</span><br class="name-break" />
+          <span id="heroBride" class="name-word" data-anim="curtain-up" data-delay="520">Aliya</span>
+        </h2>
+        <div class="hero-date-ribbon" data-anim="float-rise" data-delay="660">
+          <span class="r-line"></span>
+          <span id="heroDate">MINGGU, 24 JANUARI 2027</span>
+          <span class="r-line"></span>
+        </div>
+        <div class="scroll-cue" data-anim="float-rise" data-delay="820">
+          <span>Scroll</span>
+          <span class="scroll-stem"></span>
         </div>
       </div>
+
+      <div class="hero-mist-bottom" aria-hidden="true"></div>
     </section>
 
-    <!-- QUOTE & COUNTDOWN (Menyatu Halus di Antara Hero & Cream Band) -->
-    <section id="ayat" class="quote-band">
-      <div class="quote-card" data-anim-card="flip-up" data-delay="0">
-        <p class="quote-text" data-anim="blur-up" data-delay="120">
-          &ldquo;Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.&rdquo;
+    <!-- 2. AYAT & COUNTDOWN (TERBUKA DI ATAS KERTAS WATERCOLOR, LINGKARAN BERGELOMBANG) -->
+    <section id="ayat" class="quote-section">
+      <div class="quote-open">
+        <div class="quote-mark" data-anim="bloom" data-delay="40">&ldquo;</div>
+        <p class="quote-text" data-anim="curtain-up" data-delay="140">
+          Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.
         </p>
-        <p class="quote-source" data-anim="fade-up" data-delay="240">&mdash; QS. Ar-Rum: 21 &mdash;</p>
-        <div class="orn-line" data-anim="scale-x" data-delay="140"></div>
+        <p class="quote-source" data-anim="spread-in" data-spread="2.5px" data-delay="280">QS. Ar-Rum : 21</p>
 
-        <p class="save-date-label" data-anim="blur-up" data-delay="140">Save The Date</p>
-        <div class="countdown-grid">
-          <div class="cd-box" data-anim="zoom-in" data-delay="100">
+        <!-- Ranting Daun SVG yang Menggambar Sendiri -->
+        <svg class="botanical-divider" viewBox="0 0 220 30" data-anim="draw-svg" data-delay="160" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+            <path d="M12 15 Q 60 22, 110 15 Q 160 8, 208 15"/>
+            <path d="M84 16 C 90 6, 100 6, 106 15"/>
+            <path d="M136 14 C 130 24, 120 24, 114 15"/>
+            <path d="M56 17 C 61 10, 68 10, 72 16"/>
+            <path d="M164 13 C 159 20, 152 20, 148 14"/>
+          </g>
+        </svg>
+
+        <h3 class="save-date-title" data-anim="curtain-up" data-delay="140">Save The Date</h3>
+
+        <div class="countdown-rings">
+          <div class="cd-ring" data-anim="bloom" data-delay="100">
             <span id="cdDays" class="cd-num">00</span>
             <span class="cd-label">Days</span>
           </div>
-          <div class="cd-box" data-anim="zoom-in" data-delay="210">
+          <div class="cd-ring" data-anim="bloom" data-delay="220">
             <span id="cdHours" class="cd-num">00</span>
             <span class="cd-label">Hours</span>
           </div>
-          <div class="cd-box" data-anim="zoom-in" data-delay="320">
+          <div class="cd-ring" data-anim="bloom" data-delay="340">
             <span id="cdMinutes" class="cd-num">00</span>
             <span class="cd-label">Minutes</span>
           </div>
-          <div class="cd-box" data-anim="zoom-in" data-delay="430">
+          <div class="cd-ring" data-anim="bloom" data-delay="460">
             <span id="cdSeconds" class="cd-num">00</span>
             <span class="cd-label">Seconds</span>
           </div>
@@ -2356,47 +2519,37 @@
       </div>
     </section>
 
-    <!-- 2. PROFIL MEMPELAI (2 KOLOM SIMETRIS DI DESKTOP, RAPI DI MOBILE) -->
+    <!-- 3. PROFIL MEMPELAI (EDITORIAL LENGKUNG ASIMETRIS, TANPA BUNGA MENUMPUK TEKS) -->
     <section id="mempelai" class="couple-section">
-      <div class="section-inner">
-        <p class="section-eyebrow" data-anim="fade-down" data-delay="60">Mempelai Berbahagia</p>
-        <h2 class="couple-heading" data-anim="blur-up" data-delay="140">Bride &amp; Groom</h2>
+      <div class="inner">
+        <div class="chapter-intro">
+          <p class="chapter-kicker" data-anim="spread-in" data-spread="3.8px" data-delay="60">Mempelai Berbahagia</p>
+          <h2 class="chapter-script" data-anim="curtain-up" data-delay="160">Bride &amp; Groom</h2>
+        </div>
 
-        <div class="couple-card" data-anim-card="fade-up" data-delay="0">
-          <div class="floral-wrap couple-tl" data-anim="fade-right" data-delay="180">
-            <svg class="floral floral-rot-tl" viewBox="0 0 240 240">
-              <use href="#mocha-floral-cluster"></use>
-            </svg>
-          </div>
-          <div class="floral-wrap couple-br" data-anim="fade-left" data-delay="180">
-            <svg class="floral floral-rot-br" viewBox="0 0 240 240">
-              <use href="#mocha-floral-cluster"></use>
-            </svg>
-          </div>
-
+        <div class="couple-editorial">
           <!-- Mempelai Pria -->
-          <div class="person-block groom-block">
-            <div id="nickGroom" class="watermark-nick" data-anim="fade-left" data-delay="100">Holil</div>
-            <p class="person-role" data-anim="fade-up" data-delay="180">The Groom</p>
-            <h3 id="fullGroom" class="person-fullname" data-anim="blur-up" data-delay="260">Moh. Cholilullah</h3>
-            <p id="metaGroom" class="person-meta" data-anim="fade-left" data-delay="360">
+          <div class="couple-person groom-card" data-anim="unfold-l" data-delay="80">
+            <div class="person-monogram-crest" data-anim="bloom" data-delay="200">H</div>
+            <div id="nickGroom" class="watermark-nick" data-anim="glide-r" data-delay="260">Holil</div>
+            <h3 id="fullGroom" class="person-fullname" data-anim="curtain-up" data-delay="340">Moh. Cholilullah</h3>
+            <p id="metaGroom" class="person-meta" data-anim="float-rise" data-delay="420">
               Putra ke-2 dari<br />
               Bapak Moh. Suja'i &amp; Ibu Siti Romlah
             </p>
           </div>
 
-          <div class="couple-divider">
-            <span class="div-line" data-anim="scale-x" data-delay="120"></span>
-            <span class="amp-badge" data-anim="zoom-in" data-delay="220">&amp;</span>
-            <span class="div-line" data-anim="scale-x" data-delay="120"></span>
+          <!-- Simbol & Tengah -->
+          <div class="couple-ampersand" data-anim="bloom" data-delay="220">
+            <div class="amp-circle">&amp;</div>
           </div>
 
           <!-- Mempelai Wanita -->
-          <div class="person-block bride-block">
-            <div id="nickBride" class="watermark-nick" data-anim="fade-right" data-delay="100">Aliya</div>
-            <p class="person-role" data-anim="fade-up" data-delay="180">The Bride</p>
-            <h3 id="fullBride" class="person-fullname" data-anim="blur-up" data-delay="260">Muhimmatul Aliya</h3>
-            <p id="metaBride" class="person-meta" data-anim="fade-right" data-delay="360">
+          <div class="couple-person bride-card" data-anim="unfold-r" data-delay="160">
+            <div class="person-monogram-crest" data-anim="bloom" data-delay="280">A</div>
+            <div id="nickBride" class="watermark-nick" data-anim="glide-l" data-delay="340">Aliya</div>
+            <h3 id="fullBride" class="person-fullname" data-anim="curtain-up" data-delay="420">Muhimmatul Aliya</h3>
+            <p id="metaBride" class="person-meta" data-anim="float-rise" data-delay="500">
               Putri ke-3 dari<br />
               Bapak Ach. Sa'rani (Alm.) &amp; Ibu Sittina (Almh.)
             </p>
@@ -2405,48 +2558,65 @@
       </div>
     </section>
 
-    <!-- 3. WEDDING EVENT (ARCHED CARDS BERDAMPINGAN DI DESKTOP) -->
-    <section id="acara" class="event-section mocha-texture">
-      <svg class="wave-cap top" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0,0 L1440,0 L1440,34 C1300,66 1120,10 920,42 C640,86 300,4 0,44 Z" fill="#f6f1eb"/>
-      </svg>
-      <div class="section-inner">
+    <!-- 4. WEDDING EVENT (KARTU LENGKUNG STATIONERY DENGAN EFEK UNFOLD) -->
+    <section id="acara" class="event-section mocha-wash">
+      <div class="mist-top" aria-hidden="true"></div>
+      <div class="mist-bottom" aria-hidden="true"></div>
+
+      <div class="floral-corner event-tl" data-parallax="0.1">
+        <svg class="floral sway-tl" viewBox="0 0 240 240">
+          <use href="#mocha-floral-cluster"></use>
+        </svg>
+      </div>
+      <div class="floral-corner event-br" data-parallax="-0.08">
+        <svg class="floral sway-br" viewBox="0 0 240 240">
+          <use href="#mocha-floral-cluster"></use>
+        </svg>
+      </div>
+
+      <div class="inner">
         <div class="event-header">
-          <div class="w-word" data-anim="fade-down" data-delay="80">Rangkaian Acara</div>
-          <div class="e-word" data-anim="blur-up" data-delay="200">Wedding Event</div>
+          <p class="chapter-kicker" data-anim="spread-in" data-spread="3.8px" data-delay="60">Rangkaian Acara</p>
+          <h2 class="chapter-script" data-anim="curtain-up" data-delay="180">Wedding Event</h2>
         </div>
 
-        <div class="event-grid">
+        <div class="event-spread">
           <!-- Akad Nikah -->
-          <div class="event-card" data-anim-card="flip-up" data-delay="80">
-            <div class="event-card-top">
-              <h3 class="event-title" data-anim="blur-up" data-delay="140">Akad Nikah</h3>
-              <div class="event-date-row" data-anim="zoom-in" data-delay="200">
+          <div class="stationery-card akad-card" data-anim="unfold-l" data-delay="80">
+            <div>
+              <div class="event-badge-icon" data-anim="bloom" data-delay="180">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle cx="9.5" cy="13.5" r="5.5"/>
+                  <circle cx="15" cy="11" r="5.5"/>
+                </svg>
+              </div>
+              <h3 class="event-title" data-anim="curtain-up" data-delay="220">Akad Nikah</h3>
+              <div class="event-date-pill" data-anim="bloom" data-delay="280">
                 <div id="akadDayNum" class="event-day-num">24</div>
                 <div class="event-date-sep"></div>
                 <div id="akadDateDetail" class="event-date-detail">
                   Minggu<br />Januari<br />2027
                 </div>
               </div>
-              <div class="event-info-line" data-anim="fade-up" data-delay="280">
+              <div class="event-info-line" data-anim="float-rise" data-delay="340">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                   <circle cx="12" cy="12" r="9"></circle>
                   <path d="M12 7v5l3 2"></path>
                 </svg>
                 <span id="akadTime">08.00 WIB - Selesai</span>
               </div>
-              <div class="event-info-line event-venue" data-anim="fade-up" data-delay="340">
+              <div class="event-info-line event-venue" data-anim="float-rise" data-delay="400">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                   <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"></path>
                   <circle cx="12" cy="11" r="2.2"></circle>
                 </svg>
                 <span id="akadPlace">Kediaman Mempelai</span>
               </div>
-              <p id="akadAddress" class="event-address" data-anim="blur-up" data-delay="400">
+              <p id="akadAddress" class="event-address" data-anim="float-rise" data-delay="450">
                 Dsn. Asem Manis II, Desa Larangan Tokol, Kec. Tlanakan, Kab. Pamekasan
               </p>
             </div>
-            <div class="event-card-actions" data-anim="zoom-in" data-delay="460">
+            <div data-anim="bloom" data-delay="500">
               <a id="akadMaps" class="btn-maps" href="https://maps.app.goo.gl/2zrS8vo7o7U2xeDUA" target="_blank" rel="noopener">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"></path>
@@ -2458,35 +2628,40 @@
           </div>
 
           <!-- Resepsi -->
-          <div class="event-card" data-anim-card="flip-up" data-delay="180">
-            <div class="event-card-top">
-              <h3 class="event-title" data-anim="blur-up" data-delay="140">Resepsi</h3>
-              <div class="event-date-row" data-anim="zoom-in" data-delay="200">
+          <div class="stationery-card resepsi-card" data-anim="unfold-r" data-delay="180">
+            <div>
+              <div class="event-badge-icon" data-anim="bloom" data-delay="260">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </div>
+              <h3 class="event-title" data-anim="curtain-up" data-delay="300">Resepsi</h3>
+              <div class="event-date-pill" data-anim="bloom" data-delay="360">
                 <div id="resepsiDayNum" class="event-day-num">24</div>
                 <div class="event-date-sep"></div>
                 <div id="resepsiDateDetail" class="event-date-detail">
                   Minggu<br />Januari<br />2027
                 </div>
               </div>
-              <div class="event-info-line" data-anim="fade-up" data-delay="280">
+              <div class="event-info-line" data-anim="float-rise" data-delay="420">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                   <circle cx="12" cy="12" r="9"></circle>
                   <path d="M12 7v5l3 2"></path>
                 </svg>
                 <span id="resepsiTime">10.00 WIB - Selesai</span>
               </div>
-              <div class="event-info-line event-venue" data-anim="fade-up" data-delay="340">
+              <div class="event-info-line event-venue" data-anim="float-rise" data-delay="480">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                   <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"></path>
                   <circle cx="12" cy="11" r="2.2"></circle>
                 </svg>
                 <span id="resepsiPlace">Kediaman Mempelai</span>
               </div>
-              <p id="resepsiAddress" class="event-address" data-anim="blur-up" data-delay="400">
+              <p id="resepsiAddress" class="event-address" data-anim="float-rise" data-delay="530">
                 Dsn. Asem Manis II, Desa Larangan Tokol, Kec. Tlanakan, Kab. Pamekasan
               </p>
             </div>
-            <div class="event-card-actions" data-anim="zoom-in" data-delay="460">
+            <div data-anim="bloom" data-delay="580">
               <a id="resepsiMaps" class="btn-maps" href="https://maps.app.goo.gl/2zrS8vo7o7U2xeDUA" target="_blank" rel="noopener">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"></path>
@@ -2498,40 +2673,37 @@
           </div>
         </div>
       </div>
-      <svg class="wave-cap bottom" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0,28 C360,76 740,2 1100,46 C1260,64 1360,34 1440,22 L1440,72 L0,72 Z" fill="#f6f1eb"/>
-      </svg>
     </section>
 
-    <!-- 4. KONFIRMASI KEHADIRAN (RSVP VIA WHATSAPP -> 6287834579599) -->
+    <!-- 5. KONFIRMASI KEHADIRAN (SURAT TINTA -> WHATSAPP +62 878-3457-9599) -->
     <section id="rsvp" class="rsvp-section">
-      <div class="rsvp-card" data-anim-card="fade-up" data-delay="0">
-        <p class="section-eyebrow" data-anim="fade-down" data-delay="60">RSVP</p>
-        <h3 class="section-serif-title" data-anim="blur-up" data-delay="120">Konfirmasi Kehadiran</h3>
-        <p class="section-desc" data-anim="fade-up" data-delay="200">
+      <div class="letter-sheet" data-anim="unfold-l" data-delay="60">
+        <p class="chapter-kicker" data-anim="spread-in" data-spread="3.6px" data-delay="120">Kehadiran</p>
+        <h3 class="chapter-script" data-anim="curtain-up" data-delay="200">Konfirmasi Kehadiran</h3>
+        <p class="section-desc" data-anim="float-rise" data-delay="280">
           Mohon kesediaannya untuk melakukan konfirmasi kehadiran melalui formulir di bawah ini, supaya kami dapat mempersiapkan kehadiran Bapak/Ibu/Saudara/i dengan baik.
         </p>
 
         <form id="rsvpForm">
-          <div class="form-group" data-anim="fade-right" data-delay="240">
+          <div class="form-group" data-anim="glide-r" data-delay="320">
             <label class="form-label" for="rsvpName">Nama Lengkap</label>
-            <input type="text" id="rsvpName" class="form-input" placeholder="Nama Anda" required />
+            <input type="text" id="rsvpName" class="ink-input" placeholder="Tuliskan nama Anda..." required />
           </div>
           <div class="form-row-2">
-            <div class="form-group" style="margin-bottom:0" data-anim="fade-right" data-delay="320">
+            <div class="form-group" style="margin-bottom:0" data-anim="glide-r" data-delay="380">
               <label class="form-label" for="rsvpStatus">Konfirmasi</label>
-              <select id="rsvpStatus" class="form-select">
+              <select id="rsvpStatus" class="ink-select">
                 <option value="Bersedia Hadir">Bersedia Hadir</option>
                 <option value="Mohon Maaf, Berhalangan Hadir">Mohon Maaf, Berhalangan Hadir</option>
                 <option value="Masih Ragu">Masih Ragu</option>
               </select>
             </div>
-            <div class="form-group" style="margin-bottom:0" data-anim="fade-left" data-delay="380">
+            <div class="form-group" style="margin-bottom:0" data-anim="glide-l" data-delay="420">
               <label class="form-label" for="rsvpCount">Jumlah Hadir</label>
-              <input type="number" id="rsvpCount" class="form-input" value="1" min="1" max="10" />
+              <input type="number" id="rsvpCount" class="ink-input" value="1" min="1" max="10" />
             </div>
           </div>
-          <div data-anim="zoom-in" data-delay="440">
+          <div data-anim="bloom" data-delay="480">
             <button type="submit" class="btn-submit-dark">
               Kirim Konfirmasi via WhatsApp
             </button>
@@ -2540,81 +2712,88 @@
       </div>
     </section>
 
-    <!-- 5. WEDDING GIFT -->
-    <section id="hadiah" class="gift-section mocha-texture">
-      <svg class="wave-cap top" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0,0 L1440,0 L1440,38 C1280,10 1080,68 840,36 C560,0 280,72 0,32 Z" fill="#f6f1eb"/>
-      </svg>
-      <div class="section-inner">
-        <p class="section-eyebrow" style="color:rgba(255,250,244,0.86);" data-anim="fade-down" data-delay="60">Tanda Kasih</p>
-        <h3 class="section-serif-title" data-anim="blur-up" data-delay="120">Wedding Gift</h3>
-        <p class="section-desc" data-anim="fade-up" data-delay="200">
+    <!-- 6. WEDDING GIFT -->
+    <section id="hadiah" class="gift-section mocha-wash">
+      <div class="mist-top" aria-hidden="true"></div>
+      <div class="mist-bottom" aria-hidden="true"></div>
+
+      <div class="inner">
+        <p class="chapter-kicker" data-anim="spread-in" data-spread="3.6px" data-delay="60">Tanda Kasih</p>
+        <h3 class="chapter-script" data-anim="curtain-up" data-delay="160">Wedding Gift</h3>
+        <p class="section-desc" data-anim="float-rise" data-delay="260">
           Doa restu Bapak/Ibu/Saudara/i merupakan karunia yang sangat berarti bagi kami. Namun apabila memberi merupakan ungkapan tanda kasih, Anda dapat menyampaikannya melalui:
         </p>
         <div id="giftList"></div>
       </div>
-      <svg class="wave-cap bottom" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0,30 C340,74 740,2 1120,44 C1280,62 1380,32 1440,24 L1440,72 L0,72 Z" fill="#f6f1eb"/>
-      </svg>
     </section>
 
-    <!-- 6. FRIENDS WISHES (KOSONG TANPA CONTOH) -->
+    <!-- 7. FRIENDS WISHES (KOSONG TANPA CONTOH) -->
     <section id="ucapan" class="wishes-section">
-      <div class="wishes-card" data-anim-card="fade-up" data-delay="0">
-        <p class="section-eyebrow" data-anim="fade-down" data-delay="60">Doa &amp; Ucapan</p>
-        <h3 class="wishes-title" data-anim="blur-up" data-delay="120">Friends Wishes</h3>
+      <div class="wishes-wrap" data-anim="unfold-r" data-delay="60">
+        <div style="text-align:center; margin-bottom:24px;">
+          <p class="chapter-kicker" data-anim="spread-in" data-spread="3.6px" data-delay="100">Doa &amp; Ucapan</p>
+          <h3 class="chapter-script" data-anim="curtain-up" data-delay="180">Friends Wishes</h3>
+        </div>
 
         <form id="wishForm">
-          <div class="form-group" data-anim="fade-right" data-delay="200">
-            <input type="text" id="wishName" class="form-input" placeholder="Nama Anda" required />
+          <div class="form-group" data-anim="glide-r" data-delay="240">
+            <label class="form-label" for="wishName">Nama Anda</label>
+            <input type="text" id="wishName" class="ink-input" placeholder="Tuliskan nama Anda..." required />
           </div>
-          <div class="form-group" style="margin-bottom:0" data-anim="fade-left" data-delay="280">
-            <textarea id="wishMessage" class="form-textarea" rows="3" placeholder="Tuliskan ucapan selamat &amp; doa restu..." required></textarea>
+          <div class="form-group" style="margin-bottom:0" data-anim="glide-l" data-delay="300">
+            <label class="form-label" for="wishMessage">Ucapan &amp; Doa Restu</label>
+            <textarea id="wishMessage" class="ink-textarea" rows="3" placeholder="Tuliskan ucapan selamat &amp; doa restu untuk Holil &amp; Aliya..." required></textarea>
           </div>
-          <div class="wish-submit-row" data-anim="zoom-in" data-delay="360">
+          <div class="wish-submit-row" data-anim="bloom" data-delay="360">
             <button type="submit" class="btn-wish-send">Kirim Ucapan</button>
           </div>
         </form>
 
-        <div id="wishesCount" class="wishes-count" data-anim="fade-right" data-delay="120">0 BEST FRIENDS WISHES</div>
+        <div id="wishesCount" class="wishes-count" data-anim="glide-r" data-delay="120">0 BEST FRIENDS WISHES</div>
         <div id="wishesList" class="wishes-grid"></div>
-        <button id="btnLoadMore" class="btn-load-more" data-anim="zoom-in" data-delay="120" style="display:none">Muat Lebih Banyak</button>
+        <button id="btnLoadMore" class="btn-load-more" data-anim="bloom" data-delay="120" style="display:none">Muat Lebih Banyak</button>
       </div>
     </section>
 
-    <!-- 7. PENUTUP / FOOTER FULL-WIDTH -->
-    <section id="penutup" class="closing-section mocha-texture">
-      <svg class="wave-cap top" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0,0 L1440,0 L1440,30 C1280,62 1040,6 760,40 C480,74 220,8 0,34 Z" fill="#f6f1eb"/>
-      </svg>
+    <!-- 8. PENUTUP / FOOTER ROMANTIS -->
+    <section id="penutup" class="closing-section mocha-wash">
+      <div class="mist-top" aria-hidden="true"></div>
       <div class="closing-watermark" aria-hidden="true">H&amp;A</div>
 
-      <div class="floral-wrap footer-bl" data-anim="fade-right" data-delay="200">
-        <svg class="floral floral-rot-bl" viewBox="0 0 240 240">
+      <div class="floral-corner footer-bl" data-parallax="0.08" data-anim="bloom" data-delay="180">
+        <svg class="floral sway-bl" viewBox="0 0 240 240">
           <use href="#mocha-floral-cluster"></use>
         </svg>
       </div>
-      <div class="floral-wrap footer-br" data-anim="fade-left" data-delay="200">
-        <svg class="floral floral-rot-br" viewBox="0 0 240 240">
+      <div class="floral-corner footer-br" data-parallax="0.08" data-anim="bloom" data-delay="240">
+        <svg class="floral sway-br" viewBox="0 0 240 240">
           <use href="#mocha-floral-cluster"></use>
         </svg>
       </div>
 
       <div class="closing-inner">
-        <p class="closing-text" data-anim="blur-up" data-delay="0">
+        <p class="closing-text" data-anim="curtain-up" data-delay="80">
           Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada kedua mempelai. Atas kehadiran serta doa restunya, kami ucapkan terima kasih.
         </p>
-        <p class="closing-sub" data-anim="fade-up" data-delay="180">Kami yang berbahagia,</p>
-        <h2 id="closingNames" class="closing-names" data-anim="blur-up" data-delay="320">Holil &amp; Aliya</h2>
-        <div data-anim="zoom-in" data-delay="420">
-          <svg class="dove-ornament" viewBox="0 0 120 46" aria-hidden="true">
-            <use href="#love-doves"></use>
+        <p class="closing-sub" data-anim="spread-in" data-spread="2.4px" data-delay="200">Kami yang berbahagia,</p>
+        <h2 id="closingNames" class="closing-names" data-anim="curtain-up" data-delay="320">Holil &amp; Aliya</h2>
+        <div data-anim="draw-svg" data-delay="420">
+          <svg class="hero-dove draw-svg" style="width:74px; margin-bottom:10px;" viewBox="0 0 120 46" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 10 C22 8, 34 12, 42 22 C45 26, 48 25, 50 23"/>
+              <path d="M18 11 C20 22, 26 30, 38 30 C44 30, 48 27, 50 23"/>
+              <path d="M14 26 L26 24 M19 32 L29 28"/>
+              <path d="M60 36 C54 31, 51 26, 54 22 C56 19, 59 21, 60 24 C61 21, 64 19, 66 22 C69 26, 66 31, 60 36 Z"/>
+              <path d="M108 10 C98 8, 86 12, 78 22 C75 26, 72 25, 70 23"/>
+              <path d="M102 11 C100 22, 94 30, 82 30 C76 30, 72 27, 70 23"/>
+              <path d="M106 26 L94 24 M101 32 L91 28"/>
+            </g>
           </svg>
         </div>
-        <div data-anim="zoom-in" data-delay="500">
+        <div data-anim="bloom" data-delay="500">
           <div class="monogram">H&amp;A</div>
         </div>
-        <p class="copyright" data-anim="fade-up" data-delay="580">&copy; 2027 Made With Love<br />Moh. Cholilullah &amp; Muhimmatul Aliya</p>
+        <p class="copyright" data-anim="float-rise" data-delay="580">&copy; 2027 Made With Love<br />Moh. Cholilullah &amp; Muhimmatul Aliya</p>
       </div>
     </section>
 
@@ -2641,7 +2820,7 @@
       <details class="admin-template-details">
         <summary>
           <span>Pilih / Edit Template Pesan WhatsApp</span>
-          <span style="font-size:11px;font-weight:400;color:#8a7363">Ketuk untuk buka/tutup &#9662;</span>
+          <span style="font-size:11px;font-weight:400;color:#866f60">Ketuk untuk buka/tutup &#9662;</span>
         </summary>
         <div class="tpl-presets">
           <button type="button" class="btn-preset active" data-preset="elegan">Elegan Modern</button>
@@ -2744,10 +2923,10 @@ Kami yang berbahagia,
     // =========================================================================
     // 1. RENDER DATA CONFIG KE HALAMAN
     // =========================================================================
-    document.getElementById("coverGroom").textContent = CONFIG.groomNick.toUpperCase();
-    document.getElementById("coverBride").textContent = CONFIG.brideNick.toUpperCase();
-    document.getElementById("heroGroom").textContent = CONFIG.groomNick.toUpperCase();
-    document.getElementById("heroBride").textContent = CONFIG.brideNick.toUpperCase();
+    document.getElementById("coverGroom").textContent = CONFIG.groomNick;
+    document.getElementById("coverBride").textContent = CONFIG.brideNick;
+    document.getElementById("heroGroom").textContent = CONFIG.groomNick;
+    document.getElementById("heroBride").textContent = CONFIG.brideNick;
     document.getElementById("heroDate").textContent = CONFIG.heroDateText;
     document.getElementById("closingNames").textContent = `${CONFIG.groomNick} & ${CONFIG.brideNick}`;
 
@@ -2784,16 +2963,16 @@ Kami yang berbahagia,
       const spacedNum = g.number.replace(/(\d{4})(?=\d)/g, "$1 ");
       const card = document.createElement("div");
       card.className = "gift-card";
-      card.setAttribute("data-anim-card", "flip-up");
+      card.setAttribute("data-anim", idx % 2 === 0 ? "unfold-l" : "unfold-r");
       card.setAttribute("data-delay", String(160 + idx * 180));
       card.innerHTML = `
         <div class="gift-top-row">
           <div class="gift-chip" aria-hidden="true"></div>
-          <div class="gift-bank-name" data-anim="fade-left" data-delay="180">${g.bank}</div>
+          <div class="gift-bank-name" data-anim="glide-l" data-delay="220">${g.bank}</div>
         </div>
-        <div class="gift-holder" data-anim="fade-right" data-delay="280">${g.holder}</div>
-        <div class="gift-number" data-anim="blur-up" data-delay="380">${spacedNum}</div>
-        <div class="gift-actions" data-anim="zoom-in" data-delay="480">
+        <div class="gift-holder" data-anim="glide-r" data-delay="300">${g.holder}</div>
+        <div class="gift-number" data-anim="curtain-up" data-delay="380">${spacedNum}</div>
+        <div class="gift-actions" data-anim="bloom" data-delay="480">
           <button class="btn-copy" onclick="copyText('${g.number}', 'Nomor ${g.bank} berhasil disalin!')">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="9" y="9" width="13" height="13" rx="2"></rect>
@@ -2807,19 +2986,28 @@ Kami yang berbahagia,
     });
 
     // =========================================================================
-    // 2. PARTIKEL CAHAYA CHAMPAGNE MELAYANG PELAN
+    // 2. KELOPAK BUNGA & KILAU ORGANIK MELAYANG LEMBUT
     // =========================================================================
-    const particleBox = document.getElementById("ambientParticles");
+    const petalLayer = document.getElementById("petalLayer");
+    const petalColors = [
+      "rgba(255, 250, 244, 0.72)",
+      "rgba(244, 224, 210, 0.68)",
+      "rgba(232, 207, 186, 0.62)",
+      "rgba(255, 243, 236, 0.7)"
+    ];
     for (let i = 0; i < 16; i++) {
       const p = document.createElement("span");
-      p.className = "particle";
-      const size = 4 + Math.random() * 6;
-      p.style.width = `${size}px`;
-      p.style.height = `${size}px`;
+      p.className = "petal";
+      const w = 7 + Math.random() * 9;
+      const h = w * (0.65 + Math.random() * 0.45);
+      p.style.width = `${w}px`;
+      p.style.height = `${h}px`;
       p.style.left = `${Math.random() * 100}%`;
-      p.style.animationDuration = `${14 + Math.random() * 13}s`;
-      p.style.animationDelay = `${Math.random() * 10}s`;
-      particleBox.appendChild(p);
+      p.style.background = petalColors[i % petalColors.length];
+      p.style.setProperty("--drift", `${(Math.random() > 0.5 ? 1 : -1) * (35 + Math.random() * 65)}px`);
+      p.style.animationDuration = `${13 + Math.random() * 14}s`;
+      p.style.animationDelay = `${Math.random() * 12}s`;
+      petalLayer.appendChild(p);
     }
 
     // =========================================================================
@@ -2840,21 +3028,22 @@ Kami yang berbahagia,
     }
 
     // =========================================================================
-    // 4. BUKA UNDANGAN, NAVBAR, & KONTROL MUSIK
+    // 4. BUKA UNDANGAN, INDIKATOR BAB, PARALLAX, & KONTROL MUSIK
     // =========================================================================
     const cover = document.getElementById("cover");
     const mainWrapper = document.getElementById("mainWrapper");
     const scrollProgress = document.getElementById("scrollProgress");
     const scrollProgressBar = document.getElementById("scrollProgressBar");
-    const floatingNav = document.getElementById("floatingNav");
-    const navLinks = floatingNav ? floatingNav.querySelectorAll('a[href^="#"]:not(.nav-brand)') : [];
+    const chapterDotsWrap = document.getElementById("chapterDots");
+    const chapterDotLinks = chapterDotsWrap ? chapterDotsWrap.querySelectorAll(".chapter-dot") : [];
+    const parallaxEls = document.querySelectorAll("[data-parallax]");
     const bgMusic = document.getElementById("bgMusic");
     const musicBtn = document.getElementById("musicBtn");
     const iconPause = document.getElementById("iconPause");
     const iconPlay = document.getElementById("iconPlay");
     let isPlaying = false;
     let elemObserver = null;
-    let cardObserver = null;
+    let parallaxTicking = false;
 
     function updateMusicIcon() {
       iconPause.style.display = isPlaying ? "block" : "none";
@@ -2871,7 +3060,7 @@ Kami yang berbahagia,
       document.body.classList.remove("locked");
       musicBtn.classList.add("visible");
       scrollProgress.classList.add("visible");
-      if (floatingNav) floatingNav.classList.add("visible");
+      if (chapterDotsWrap) chapterDotsWrap.classList.add("visible");
 
       if (CONFIG.musicUrl) {
         bgMusic.play().then(() => {
@@ -2883,7 +3072,7 @@ Kami yang berbahagia,
         });
       }
 
-      setTimeout(() => initScrollAnimations(), 520);
+      setTimeout(() => initScrollAnimations(), 540);
     });
 
     musicBtn.addEventListener("click", () => {
@@ -2901,32 +3090,51 @@ Kami yang berbahagia,
       updateMusicIcon();
     });
 
-    window.addEventListener("scroll", () => {
+    function runScrollEffects() {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
       scrollProgressBar.style.width = `${pct}%`;
 
-      // Highlight link navigasi aktif
-      let activeId = "";
-      navLinks.forEach((lnk) => {
-        const target = document.querySelector(lnk.getAttribute("href"));
-        if (target && target.getBoundingClientRect().top <= 240) {
-          activeId = lnk.getAttribute("href");
+      // Highlight chapter diamond aktif
+      let activeHref = "#hero";
+      chapterDotLinks.forEach((dot) => {
+        const target = document.querySelector(dot.getAttribute("href"));
+        if (target && target.getBoundingClientRect().top <= window.innerHeight * 0.42) {
+          activeHref = dot.getAttribute("href");
         }
       });
-      navLinks.forEach((lnk) => {
-        lnk.classList.toggle("active", lnk.getAttribute("href") === activeId);
+      chapterDotLinks.forEach((dot) => {
+        dot.classList.toggle("active", dot.getAttribute("href") === activeHref);
       });
+
+      // Parallax halus untuk ornamen bunga sudut
+      parallaxEls.forEach((el) => {
+        const speed = parseFloat(el.getAttribute("data-parallax")) || 0;
+        const rect = el.parentElement.getBoundingClientRect();
+        const offset = (rect.top - window.innerHeight * 0.5) * speed;
+        el.style.marginTop = `${Math.max(-42, Math.min(42, offset))}px`;
+      });
+
+      parallaxTicking = false;
+    }
+
+    window.addEventListener("scroll", () => {
+      if (!parallaxTicking) {
+        window.requestAnimationFrame(runScrollEffects);
+        parallaxTicking = true;
+      }
     }, { passive: true });
 
     // =========================================================================
-    // 5. SISTEM ANIMASI SCROLL 2 ARAH (MASUK & KELUAR ULTRA-HALUS)
+    // 5. SISTEM ANIMASI SCROLL BERVARIASI (MASUK & KELUAR 2 ARAH)
     // =========================================================================
-    function applyDelays(container = document) {
-      container.querySelectorAll("[data-anim], [data-anim-card]").forEach((el) => {
+    function applyAnimVars(container = document) {
+      container.querySelectorAll("[data-anim]").forEach((el) => {
         const delay = el.getAttribute("data-delay") || "0";
         el.style.setProperty("--delay", `${delay}ms`);
+        const spread = el.getAttribute("data-spread");
+        if (spread) el.style.setProperty("--spread-to", spread);
       });
     }
 
@@ -2941,7 +3149,7 @@ Kami yang berbahagia,
           el.classList.remove("out-top");
           el.classList.add("in-view");
         } else {
-          if (atVeryTop && (el.closest(".hero-section") || el.closest(".quote-band"))) return;
+          if (atVeryTop && el.closest(".hero-section")) return;
           if (atVeryBottom && el.closest(".closing-section")) return;
 
           el.classList.remove("in-view");
@@ -2955,22 +3163,15 @@ Kami yang berbahagia,
     }
 
     function initScrollAnimations() {
-      applyDelays();
+      applyAnimVars();
       if (elemObserver) elemObserver.disconnect();
-      if (cardObserver) cardObserver.disconnect();
 
       elemObserver = new IntersectionObserver(handleIntersection, {
         threshold: 0.04,
         rootMargin: "-4% 0px -4% 0px"
       });
 
-      cardObserver = new IntersectionObserver(handleIntersection, {
-        threshold: 0.02,
-        rootMargin: "-2% 0px -2% 0px"
-      });
-
       document.querySelectorAll("[data-anim]").forEach((el) => elemObserver.observe(el));
-      document.querySelectorAll("[data-anim-card]").forEach((el) => cardObserver.observe(el));
     }
 
     // =========================================================================
@@ -3040,9 +3241,9 @@ Terima kasih. Wassalamu'alaikum Wr. Wb.`;
       listEl.innerHTML = "";
 
       if (wishes.length === 0) {
-        listEl.innerHTML = `<p class="wishes-empty" data-anim="fade-up" data-delay="120">Belum ada ucapan. Jadilah yang pertama menuliskan doa restu untuk kedua mempelai.</p>`;
+        listEl.innerHTML = `<p class="wishes-empty" data-anim="float-rise" data-delay="120">Belum ada ucapan. Jadilah yang pertama menuliskan doa restu untuk kedua mempelai.</p>`;
         if (elemObserver) {
-          applyDelays(listEl);
+          applyAnimVars(listEl);
           listEl.querySelectorAll("[data-anim]").forEach((el) => elemObserver.observe(el));
         }
         moreBtn.style.display = "none";
@@ -3052,7 +3253,7 @@ Terima kasih. Wassalamu'alaikum Wr. Wb.`;
       wishes.slice(0, visibleCount).forEach((w, idx) => {
         const div = document.createElement("div");
         div.className = "wish-item" + (animateFirst && idx === 0 ? " new-wish" : "");
-        div.setAttribute("data-anim", idx % 2 === 0 ? "fade-right" : "fade-left");
+        div.setAttribute("data-anim", idx % 2 === 0 ? "unfold-l" : "unfold-r");
         div.setAttribute("data-delay", String(Math.min(idx * 100, 420)));
         if (animateFirst && idx === 0) {
           div.classList.add("in-view");
@@ -3066,7 +3267,7 @@ Terima kasih. Wassalamu'alaikum Wr. Wb.`;
         `;
         listEl.appendChild(div);
         if (elemObserver) {
-          applyDelays(listEl);
+          applyAnimVars(listEl);
           elemObserver.observe(div);
         }
       });
