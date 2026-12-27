@@ -11,13 +11,13 @@
   <meta property="og:url" content="https://undangan-cholil-aliya.web.app/" />
   <meta property="og:title" content="Undangan Pernikahan Cholil &amp; Aliya" />
   <meta property="og:description" content="Kepada Yth. Bapak/Ibu/Saudara/i, Anda diundang untuk merayakan pernikahan Moh. Cholilullah &amp; Muhimmatul Alya pada Minggu, 24 Januari 2027." />
-  <meta property="og:image" content="https://undangan-cholil-aliya.web.app/preview.jpg?v=2" />
-  <meta property="og:image:secure_url" content="https://undangan-cholil-aliya.web.app/preview.jpg?v=2" />
+  <meta property="og:image" content="https://undangan-cholil-aliya.web.app/og-mocha.jpg" />
+  <meta property="og:image:secure_url" content="https://undangan-cholil-aliya.web.app/og-mocha.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="851" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://undangan-cholil-aliya.web.app/preview.jpg?v=2" />
+  <meta name="twitter:image" content="https://undangan-cholil-aliya.web.app/og-mocha.jpg" />
   <meta name="theme-color" content="#b69c84" />
 
   <!-- Google Fonts -->
@@ -2245,8 +2245,7 @@ Terima kasih. Wassalamu'alaikum Wr. Wb.`;
     // =========================================================================
     document.getElementById("btnGenerateLinks").addEventListener("click", () => {
       const names = document.getElementById("adminNames").value
-        .split("
-")
+        .split("\n")
         .map((n) => n.trim())
         .filter(Boolean);
       const tpl = document.getElementById("adminTemplate").value;
