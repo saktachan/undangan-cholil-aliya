@@ -61,7 +61,12 @@
 
     body {
       font-family: var(--font-sans);
-      background-color: #382b23;
+      background-color: #4d3a2e;
+      background-image:
+        radial-gradient(ellipse at 20% 18%, rgba(208, 184, 160, 0.34) 0%, transparent 55%),
+        radial-gradient(ellipse at 82% 82%, rgba(148, 117, 94, 0.3) 0%, transparent 55%),
+        linear-gradient(145deg, #4a372b 0%, #654c3c 52%, #433126 100%);
+      background-attachment: fixed;
       color: var(--text-dark);
       min-height: 100vh;
       display: flex;
@@ -199,15 +204,19 @@
       transform: translateX(-50%) translateY(0) scale(1);
       width: 100%;
       max-width: 430px;
+      height: 100vh;
       height: 100dvh;
       z-index: 100;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      padding: 16vh 28px 11vh;
+      gap: 20px;
+      padding: clamp(24px, 13vh, 16vh) 26px clamp(24px, 9vh, 11vh);
       text-align: center;
       color: #fffdf9;
+      overflow-y: auto;
+      overscroll-behavior: contain;
       will-change: transform, opacity, filter;
       transition:
         transform 1.55s var(--ease-curtain) 0.38s,
@@ -297,9 +306,9 @@
 
     .cover-names {
       font-family: var(--font-serif);
-      font-size: 50px;
+      font-size: clamp(32px, 6.4vh, 50px);
       font-weight: 400;
-      line-height: 1.08;
+      line-height: 1.06;
       letter-spacing: 3px;
       color: #ffffff;
       text-shadow: 0 2px 14px rgba(78, 52, 36, 0.28);
@@ -308,8 +317,8 @@
     .cover-names .amp {
       display: block;
       font-style: italic;
-      font-size: 42px;
-      margin: 6px 0;
+      font-size: clamp(26px, 5vh, 42px);
+      margin: clamp(2px, 0.8vh, 6px) 0;
     }
 
     .guest-greeting {
@@ -321,10 +330,10 @@
 
     .guest-name-display {
       font-family: var(--font-sans);
-      font-size: 21px;
+      font-size: clamp(17px, 2.8vh, 21px);
       font-weight: 600;
       color: #ffffff;
-      margin-bottom: 24px;
+      margin-bottom: clamp(14px, 3vh, 24px);
       text-shadow: 0 1px 8px rgba(72, 48, 34, 0.3);
       word-break: break-word;
     }
@@ -1601,6 +1610,399 @@
     .btn-mini-copy { background: #8f725c; color: #fff; }
     .btn-mini-sent { background: #ece3d8; color: var(--mocha-deep); }
     .generated-item.is-sent .btn-mini-sent { background: #d7ebd9; color: #2a6330; }
+  
+    /* ==================== PANEL KIRI KHUSUS DESKTOP / LAPTOP ==================== */
+    .desktop-side {
+      display: none;
+    }
+
+    /* Layar Menengah (Tablet / Portrait Lebar 700px - 899px) */
+    @media (min-width: 700px) and (max-width: 899px) {
+      .invitation-wrapper,
+      #cover,
+      .scroll-progress,
+      .ambient-particles {
+        max-width: 520px;
+      }
+
+      .music-toggle {
+        right: max(16px, calc(50% - 246px));
+      }
+    }
+
+    /* Layar Desktop, Laptop & Mode Desktop (>= 900px): Split-Screen Elegan */
+    @media (min-width: 900px) {
+      body {
+        display: block;
+      }
+
+      .desktop-side {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 460px;
+        bottom: 0;
+        padding: 40px 44px;
+        text-align: center;
+        color: #fffdf9;
+        overflow: hidden;
+        z-index: 1;
+        background-color: #9e826b;
+        background-image:
+          radial-gradient(ellipse at 18% 18%, rgba(255, 248, 240, 0.36) 0%, transparent 52%),
+          radial-gradient(ellipse at 82% 80%, rgba(102, 74, 54, 0.5) 0%, transparent 55%),
+          radial-gradient(ellipse at 72% 24%, rgba(235, 217, 198, 0.25) 0%, transparent 48%),
+          linear-gradient(148deg, #b89c84 0%, #8f725b 50%, #a5876f 100%);
+      }
+
+      /* Tekstur halus & bingkai ganda krem elegan di panel kiri */
+      .desktop-side::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        opacity: 0.14;
+        pointer-events: none;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      }
+
+      .desktop-side::after {
+        content: "";
+        position: absolute;
+        inset: 24px;
+        border: 1px solid rgba(255, 249, 242, 0.32);
+        border-radius: 20px;
+        pointer-events: none;
+        box-shadow: inset 0 0 0 6px rgba(255, 249, 242, 0.06);
+      }
+
+      .desktop-floral-tl {
+        position: absolute;
+        top: -22px;
+        left: -22px;
+        width: clamp(160px, 22vw, 250px);
+        opacity: 0.88;
+        pointer-events: none;
+        transform: rotate(172deg);
+        filter: drop-shadow(0 8px 18px rgba(56, 36, 24, 0.24));
+        animation: desktopFloralTL 11s ease-in-out infinite;
+        z-index: 1;
+      }
+
+      .desktop-floral-br {
+        position: absolute;
+        bottom: -24px;
+        right: -20px;
+        width: clamp(170px, 24vw, 270px);
+        opacity: 0.9;
+        pointer-events: none;
+        filter: drop-shadow(0 8px 18px rgba(56, 36, 24, 0.24));
+        animation: floralSwayRight 11.5s ease-in-out infinite;
+        z-index: 1;
+      }
+
+      @keyframes desktopFloralTL {
+        0%, 100% { transform: rotate(172deg) translateY(0); }
+        50% { transform: rotate(176deg) translateY(6px); }
+      }
+
+      .desktop-content {
+        position: relative;
+        z-index: 3;
+        max-width: 520px;
+        padding: 16px;
+      }
+
+      .desktop-dove {
+        width: 92px;
+        height: auto;
+        margin: 0 auto 18px;
+        display: block;
+        opacity: 0.94;
+        filter: drop-shadow(0 2px 8px rgba(62, 40, 26, 0.22));
+      }
+
+      .desktop-label {
+        font-size: 12.5px;
+        letter-spacing: 4.5px;
+        text-transform: uppercase;
+        color: rgba(255, 250, 244, 0.92);
+        margin-bottom: 18px;
+      }
+
+      .desktop-names {
+        font-family: var(--font-script);
+        font-size: clamp(54px, 6.2vw, 84px);
+        font-weight: 400;
+        line-height: 1.08;
+        color: #fffdf9;
+        text-shadow: 0 4px 20px rgba(62, 40, 26, 0.26);
+        margin-bottom: 16px;
+      }
+
+      .desktop-names .d-amp {
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-size: 0.62em;
+        margin: 0 12px;
+        vertical-align: middle;
+        opacity: 0.92;
+      }
+
+      .desktop-divider {
+        width: 96px;
+        height: 1px;
+        background: rgba(255, 249, 242, 0.65);
+        margin: 0 auto 18px;
+      }
+
+      .desktop-date {
+        font-family: var(--font-serif);
+        font-size: 20px;
+        letter-spacing: 2.2px;
+        color: #fffdf9;
+        margin-bottom: 8px;
+      }
+
+      .desktop-venue {
+        font-size: 12px;
+        letter-spacing: 0.8px;
+        line-height: 1.6;
+        color: rgba(255, 250, 244, 0.88);
+        margin-bottom: 26px;
+      }
+
+      .desktop-guest-pill {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        padding: 12px 26px;
+        border-radius: 999px;
+        background: rgba(255, 250, 244, 0.14);
+        border: 1px solid rgba(255, 250, 244, 0.36);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+      }
+
+      .desktop-guest-pill small {
+        font-size: 10.5px;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+        color: rgba(255, 250, 244, 0.85);
+      }
+
+      .desktop-guest-pill strong {
+        font-size: 15px;
+        font-weight: 600;
+        color: #ffffff;
+        letter-spacing: 0.4px;
+      }
+
+      /* Kolom Kanan: Undangan Interaktif */
+      .invitation-wrapper {
+        margin-left: auto;
+        margin-right: 0;
+        width: 460px;
+        max-width: 460px;
+        z-index: 3;
+        box-shadow: -12px 0 42px rgba(42, 26, 17, 0.28);
+      }
+
+      #cover {
+        left: auto;
+        right: 0;
+        width: 460px;
+        max-width: 460px;
+        transform: translateY(0) scale(1);
+        box-shadow: -12px 0 42px rgba(42, 26, 17, 0.3);
+      }
+
+      #cover.opened {
+        transform: translateY(-100%) scale(1.04);
+      }
+
+      .scroll-progress {
+        left: auto;
+        right: 0;
+        transform: none;
+        width: 460px;
+        max-width: 460px;
+      }
+
+      .ambient-particles {
+        left: 0;
+        transform: none;
+        width: 100%;
+        max-width: none;
+      }
+
+      .music-toggle {
+        right: 16px;
+      }
+
+      .admin-box {
+        max-width: 620px;
+      }
+    }
+
+    /* Layar Desktop / Monitor Sangat Lebar (>= 1280px) */
+    @media (min-width: 1280px) {
+      .desktop-side {
+        right: 480px;
+      }
+
+      .invitation-wrapper,
+      #cover,
+      .scroll-progress {
+        width: 480px;
+        max-width: 480px;
+      }
+    }
+
+    /* Proteksi Layar Pendek / Landscape HP (Agar Sampul & Tombol Tidak Pernah Terpotong) */
+    @media (max-height: 680px) {
+      #cover {
+        justify-content: center;
+        gap: 18px;
+        padding: 24px 24px 22px;
+      }
+
+      #cover .dove-ornament {
+        width: 62px;
+        margin-bottom: 8px;
+      }
+
+      #cover .label-wedding {
+        font-size: 11px;
+        letter-spacing: 3px;
+        margin-bottom: 8px;
+      }
+
+      .cover-names {
+        font-size: clamp(28px, 6.2vh, 42px);
+      }
+
+      .cover-names .amp {
+        font-size: clamp(22px, 4.6vh, 34px);
+        margin: 2px 0;
+      }
+
+      .guest-greeting {
+        font-size: 11px;
+        margin-bottom: 4px;
+      }
+
+      .guest-name-display {
+        font-size: 17px;
+        margin-bottom: 14px;
+      }
+
+      .btn-open {
+        padding: 10px 22px;
+        font-size: 12.5px;
+      }
+
+      .floral-cover-br {
+        width: 122px;
+        opacity: 0.78;
+      }
+
+      .desktop-side {
+        padding: 24px 32px;
+      }
+
+      .desktop-side::after {
+        inset: 14px;
+      }
+
+      .desktop-dove {
+        width: 68px;
+        margin-bottom: 10px;
+      }
+
+      .desktop-label {
+        font-size: 11px;
+        margin-bottom: 10px;
+      }
+
+      .desktop-names {
+        font-size: clamp(40px, 9.5vh, 64px);
+        margin-bottom: 10px;
+      }
+
+      .desktop-divider {
+        margin-bottom: 10px;
+      }
+
+      .desktop-date {
+        font-size: 16px;
+        margin-bottom: 4px;
+      }
+
+      .desktop-venue {
+        font-size: 11px;
+        margin-bottom: 14px;
+      }
+
+      .desktop-guest-pill {
+        padding: 8px 20px;
+      }
+
+      .desktop-floral-tl,
+      .desktop-floral-br {
+        width: 145px;
+      }
+    }
+
+    @media (max-height: 460px) {
+      #cover {
+        gap: 10px;
+        padding: 14px 20px;
+      }
+
+      #cover .dove-ornament {
+        width: 48px;
+        margin-bottom: 4px;
+      }
+
+      .cover-names {
+        font-size: 26px;
+      }
+
+      .cover-names .amp {
+        font-size: 20px;
+        margin: 0;
+      }
+
+      .guest-name-display {
+        font-size: 15px;
+        margin-bottom: 10px;
+      }
+
+      .btn-open {
+        padding: 9px 18px;
+        font-size: 12px;
+      }
+
+      .floral-cover-br {
+        width: 92px;
+        opacity: 0.55;
+      }
+
+      .desktop-venue {
+        display: none;
+      }
+
+      .desktop-floral-tl,
+      .desktop-floral-br {
+        width: 110px;
+        opacity: 0.65;
+      }
+    }
   </style>
 </head>
 <body class="locked">
@@ -1681,6 +2083,30 @@
       <polygon points="6,4 20,12 6,20"></polygon>
     </svg>
   </button>
+
+  <!-- ==================== PANEL KIRI KHUSUS DESKTOP / LAPTOP ==================== -->
+  <aside id="desktopSide" class="desktop-side" aria-hidden="true">
+    <svg class="desktop-floral-tl" viewBox="0 0 200 220">
+      <use href="#mocha-floral-cluster"></use>
+    </svg>
+    <div class="desktop-content">
+      <svg class="desktop-dove" viewBox="0 0 120 46">
+        <use href="#love-doves"></use>
+      </svg>
+      <p class="desktop-label">The Wedding Of</p>
+      <h2 class="desktop-names">Holil <span class="d-amp">&amp;</span> Aliya</h2>
+      <div class="desktop-divider"></div>
+      <p class="desktop-date">Minggu, 24 Januari 2027</p>
+      <p class="desktop-venue">Akad 08.00 WIB &bull; Resepsi 10.00 WIB<br />Dsn. Asem Manis II, Larangan Tokol, Pamekasan</p>
+      <div class="desktop-guest-pill">
+        <small>Kepada Yth.</small>
+        <strong id="desktopGuestName">Tamu Undangan</strong>
+      </div>
+    </div>
+    <svg class="desktop-floral-br" viewBox="0 0 200 220">
+      <use href="#mocha-floral-cluster"></use>
+    </svg>
+  </aside>
 
   <!-- ==================== SAMPUL PEMBUKA ==================== -->
   <section id="cover" class="mocha-texture">
@@ -2199,6 +2625,8 @@ Kami yang berbahagia,
     const guestName = rawGuest.trim() || "Tamu Undangan";
 
     document.getElementById("guestName").textContent = guestName;
+    const desktopGuestEl = document.getElementById("desktopGuestName");
+    if (desktopGuestEl) desktopGuestEl.textContent = guestName;
     if (rawGuest.trim()) {
       document.getElementById("rsvpName").value = guestName;
       document.getElementById("wishName").value = guestName;
