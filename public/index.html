@@ -9,8 +9,8 @@
   <!-- Open Graph / WhatsApp Preview (Pakai Thumbnail Baru + Cache Buster v=2) -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://undangan-cholil-aliya.web.app/" />
-  <meta property="og:title" content="Undangan Pernikahan Cholil &amp; Aliya" />
-  <meta property="og:description" content="Kepada Yth. Bapak/Ibu/Saudara/i, Anda diundang untuk merayakan pernikahan Moh. Cholilullah &amp; Muhimmatul Alya pada Minggu, 24 Januari 2027." />
+  <meta property="og:title" content="The Wedding of Cholil &amp; Aliya" />
+  <meta property="og:description" content="Minggu, 24 Januari 2027 • Larangan Tokol, Pamekasan — Ketuk untuk membuka undangan digital." />
   <meta property="og:image" content="https://undangan-cholil-aliya.web.app/og-mocha.jpg" />
   <meta property="og:image:secure_url" content="https://undangan-cholil-aliya.web.app/og-mocha.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -1404,6 +1404,33 @@
       display: none;
     }
 
+    
+    .tpl-presets {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .btn-preset {
+      padding: 6px 10px;
+      border-radius: 20px;
+      border: 1px solid #d5c4b4;
+      background: #ffffff;
+      color: var(--mocha-deep);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-preset.active, .btn-preset:hover {
+      background: var(--mocha-deep);
+      color: #ffffff;
+      border-color: var(--mocha-deep);
+    }
+
     .admin-template-details[open] summary {
       margin-bottom: 10px;
       padding-bottom: 8px;
@@ -1985,35 +2012,44 @@
 
       <details class="admin-template-details">
         <summary>
-          <span>Edit Template Pesan WhatsApp Formal</span>
+          <span>Pilih / Edit Template Pesan WhatsApp</span>
           <span style="font-size:11px;font-weight:400;color:#8a7363">Ketuk untuk buka/tutup &#9662;</span>
         </summary>
+        <div class="tpl-presets">
+          <button type="button" class="btn-preset active" data-preset="elegan">Elegan Modern</button>
+          <button type="button" class="btn-preset" data-preset="klasik">Formal Klasik (Tanpa Emoji)</button>
+          <button type="button" class="btn-preset" data-preset="ringkas">Ringkas &amp; Santun</button>
+        </div>
         <div class="form-group" style="margin-bottom:0">
           <label class="form-label" for="adminTemplate">Gunakan [NAMA] untuk nama tamu dan [LINK] untuk link undangan</label>
-          <textarea id="adminTemplate" class="form-textarea" rows="10">Assalamu'alaikum Warahmatullahi Wabarakatuh.
+          <textarea id="adminTemplate" class="form-textarea" rows="12">_Bismillahirrahmanirrahim_
+_Assalamu'alaikum Warahmatullahi Wabarakatuh_
 
 Kepada Yth.
-Bapak/Ibu/Saudara/i *[NAMA]*
-di Tempat
+Bapak/Ibu/Saudara/i
+*[NAMA]*
+_di Tempat_
 
-Dengan memohon rahmat dan ridho Allah SWT, tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami:
+Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami:
 
-*Moh. Cholilullah* &amp; *Muhimmatul Alya*
+*Moh. Cholilullah*
+&amp;
+*Muhimmatul Alya*
 
-Yang InsyaAllah akan diselenggarakan pada:
-Hari/Tanggal : Minggu, 24 Januari 2027
-Tempat : Dsn. Asem Manis II, Desa Larangan Tokol, Kec. Tlanakan, Kab. Pamekasan
+🗓️ Minggu, 24 Januari 2027
+📍 Dsn. Asem Manis II, Larangan Tokol, Tlanakan, Pamekasan
 
-Informasi lengkap mengenai acara dapat diakses melalui tautan undangan digital berikut:
+*Buka Undangan Digital:*
 [LINK]
 
-Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir serta memberikan doa restu kepada kami.
+Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir serta memberikan doa restu.
 
-Atas perhatian dan kehadirannya, kami haturkan terima kasih.
-Wassalamu'alaikum Warahmatullahi Wabarakatuh.
+Atas kehadiran dan doa restunya, kami ucapkan terima kasih.
 
-Hormat kami,
-*Cholil &amp; Aliya*</textarea>
+_Wassalamu'alaikum Warahmatullahi Wabarakatuh_
+
+Kami yang berbahagia,
+*Cholil &amp; Aliya* 🤍</textarea>
         </div>
       </details>
 
@@ -2416,7 +2452,83 @@ Terima kasih. Wassalamu'alaikum Wr. Wb.`;
     // 8. DAFTAR TAMU & GENERATOR LINK PERMANEN (?buatlink=1)
     // =========================================================================
     const GUEST_LIST_KEY = "cholil_aliya_guest_list_v1";
-    const WA_TPL_KEY = "cholil_aliya_wa_template_v1";
+    const WA_TPL_KEY = "cholil_aliya_wa_template_v2";
+
+    const WA_PRESETS = {
+      elegan: `_Bismillahirrahmanirrahim_
+_Assalamu'alaikum Warahmatullahi Wabarakatuh_
+
+Kepada Yth.
+Bapak/Ibu/Saudara/i
+*[NAMA]*
+_di Tempat_
+
+Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami:
+
+*Moh. Cholilullah*
+&
+*Muhimmatul Alya*
+
+🗓️ Minggu, 24 Januari 2027
+📍 Dsn. Asem Manis II, Larangan Tokol, Tlanakan, Pamekasan
+
+*Buka Undangan Digital:*
+[LINK]
+
+Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir serta memberikan doa restu.
+
+Atas kehadiran dan doa restunya, kami ucapkan terima kasih.
+
+_Wassalamu'alaikum Warahmatullahi Wabarakatuh_
+
+Kami yang berbahagia,
+*Cholil & Aliya* 🤍`,
+
+      klasik: `_Assalamu'alaikum Warahmatullahi Wabarakatuh_
+
+Kepada Yth.
+Bapak/Ibu/Saudara/i
+*[NAMA]*
+_di Tempat_
+
+Dengan memohon rahmat dan ridho Allah SWT, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri resepsi pernikahan kami:
+
+*Moh. Cholilullah*
+&
+*Muhimmatul Alya*
+
+──────────────
+*Hari/Tanggal* : Minggu, 24 Januari 2027
+*Tempat* : Dsn. Asem Manis II, Larangan Tokol, Tlanakan, Pamekasan
+──────────────
+
+*Tautan Undangan Digital:*
+[LINK]
+
+Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+
+_Wassalamu'alaikum Warahmatullahi Wabarakatuh_
+
+Hormat kami,
+*Cholil & Aliya*`,
+
+      ringkas: `_Assalamu'alaikum Wr. Wb._
+
+Kepada Yth. *[NAMA]*,
+
+Dengan penuh rasa syukur, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri pernikahan kami:
+
+*Moh. Cholilullah & Muhimmatul Alya*
+Minggu, 24 Januari 2027 • Larangan Tokol, Pamekasan
+
+Info lengkap & lokasi acara:
+[LINK]
+
+Kehadiran dan doa restu Bapak/Ibu/Saudara/i merupakan kebahagiaan bagi kami. Terima kasih.
+
+_Wassalamu'alaikum Wr. Wb._
+*Cholil & Aliya*`
+    };
 
     const adminNamesEl = document.getElementById("adminNames");
     const adminTplEl = document.getElementById("adminTemplate");
@@ -2425,6 +2537,7 @@ Terima kasih. Wassalamu'alaikum Wr. Wb.`;
     const btnClearGuests = document.getElementById("btnClearGuests");
     const adminSearchWrap = document.getElementById("adminSearchWrap");
     const adminSearchEl = document.getElementById("adminSearch");
+    const presetBtns = document.querySelectorAll(".btn-preset");
 
     // Muat template tersimpan jika pernah diedit
     const savedTpl = localStorage.getItem(WA_TPL_KEY);
@@ -2433,6 +2546,21 @@ Terima kasih. Wassalamu'alaikum Wr. Wb.`;
     }
     adminTplEl.addEventListener("input", () => {
       localStorage.setItem(WA_TPL_KEY, adminTplEl.value);
+      presetBtns.forEach((b) => b.classList.remove("active"));
+    });
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-preset");
+        if (WA_PRESETS[key]) {
+          adminTplEl.value = WA_PRESETS[key];
+          localStorage.setItem(WA_TPL_KEY, adminTplEl.value);
+          presetBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderGuestList();
+          showToast(`Template "${btn.textContent}" diterapkan!`);
+        }
+      });
     });
 
     // Muat daftar tamu tersimpan
