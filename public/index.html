@@ -1328,7 +1328,7 @@
       padding: 10px 20px;
       border-radius: 30px;
       font-size: 12px;
-      z-index: 200;
+      z-index: 1200;
       opacity: 0;
       transition: all 0.55s var(--ease-silk);
       box-shadow: 0 8px 20px rgba(40, 26, 18, 0.3);
@@ -1341,7 +1341,7 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* ==================== PANEL GENERATOR LINK (?buatlink=1) ==================== */
+    /* ==================== PANEL GENERATOR LINK & LIST TAMU (?buatlink=1) ==================== */
     #adminPanel {
       display: none;
       position: fixed;
@@ -1349,7 +1349,8 @@
       background: #f6f1eb;
       z-index: 999;
       overflow-y: auto;
-      padding: 24px 18px 60px;
+      padding: 20px 14px 70px;
+      -webkit-overflow-scrolling: touch;
     }
 
     #adminPanel.active {
@@ -1360,8 +1361,8 @@
       max-width: 560px;
       margin: 0 auto;
       background: #fdfbf8;
-      border-radius: 16px;
-      padding: 24px;
+      border-radius: 18px;
+      padding: 22px 18px;
       box-shadow: 0 8px 28px rgba(74, 49, 34, 0.08);
       border: 1px solid var(--border-soft);
     }
@@ -1373,54 +1374,206 @@
       margin-bottom: 6px;
     }
 
-    .admin-box p {
-      font-size: 12.5px;
+    .admin-box p.admin-sub {
+      font-size: 12px;
       color: var(--text-muted);
       margin-bottom: 16px;
       line-height: 1.6;
     }
 
-    .generated-item {
-      background: #f9f5f0;
-      border: 1px solid #e4d8cc;
+    .admin-template-details {
+      margin: 14px 0 18px;
+      border: 1px solid var(--border-soft);
       border-radius: 10px;
-      padding: 12px;
+      background: #faf6f1;
+      padding: 10px 12px;
+    }
+
+    .admin-template-details summary {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--mocha-deep);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .admin-template-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .admin-template-details[open] summary {
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e6dacc;
+    }
+
+    .admin-list-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1.5px solid #e6dacc;
+    }
+
+    .admin-stats {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--mocha-deep);
+    }
+
+    .admin-stats span {
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .btn-clear-all {
+      background: transparent;
+      border: 1px solid #d9b4a8;
+      color: #a65748;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-family: var(--font-sans);
+      cursor: pointer;
+    }
+
+    .admin-search {
+      margin-top: 10px;
+    }
+
+    .admin-empty {
+      text-align: center;
+      padding: 22px 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-style: italic;
+      background: #faf6f1;
+      border: 1px dashed #d8c7b6;
+      border-radius: 10px;
+      margin-top: 12px;
+      line-height: 1.6;
+    }
+
+    .generated-item {
+      background: #ffffff;
+      border: 1px solid #e4d8cc;
+      border-radius: 12px;
+      padding: 13px;
       margin-top: 10px;
       display: flex;
       flex-direction: column;
       gap: 8px;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .generated-item.is-sent {
+      background: #f4f8f4;
+      border-color: #c5dcc7;
+    }
+
+    .generated-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .generated-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .generated-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 12px;
+      background: #efe5da;
+      color: var(--mocha-deep);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .generated-item.is-sent .generated-num {
+      background: #d7ebd9;
+      color: #2f6b35;
     }
 
     .generated-item strong {
       font-size: 13.5px;
       color: var(--text-dark);
+      word-break: break-word;
+    }
+
+    .sent-badge {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 20px;
+      background: #dff0e0;
+      color: #2c6832;
+    }
+
+    .btn-del-guest {
+      background: transparent;
+      border: none;
+      color: #b0887b;
+      font-size: 16px;
+      line-height: 1;
+      padding: 2px 6px;
+      cursor: pointer;
+    }
+
+    .btn-del-guest:hover {
+      color: #a64636;
     }
 
     .generated-url {
       font-size: 11px;
       color: var(--mocha-deep);
+      background: #f8f3ed;
+      padding: 7px 9px;
+      border-radius: 6px;
       word-break: break-all;
+      font-family: monospace;
     }
 
     .generated-btns {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
     }
 
     .btn-mini {
-      padding: 7px 12px;
+      padding: 8px 11px;
       border: none;
       border-radius: 6px;
       font-size: 11.5px;
+      font-weight: 500;
       cursor: pointer;
       text-decoration: none;
       font-family: var(--font-sans);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
-    .btn-mini-copy { background: var(--mocha-deep); color: #fff; }
     .btn-mini-wa { background: #25D366; color: #fff; }
     .btn-mini-msg { background: #5d4335; color: #fff; }
+    .btn-mini-copy { background: #8f725c; color: #fff; }
+    .btn-mini-sent { background: #ece3d8; color: var(--mocha-deep); }
+    .generated-item.is-sent .btn-mini-sent { background: #d7ebd9; color: #2a6330; }
   </style>
 </head>
 <body class="locked">
@@ -1815,20 +1968,29 @@
   <!-- Toast Notifikasi -->
   <div id="toast" class="toast">Berhasil disalin!</div>
 
-  <!-- ==================== PANEL GENERATOR LINK (?buatlink=1) ==================== -->
+  <!-- ==================== PANEL GENERATOR LINK & LIST TAMU (?buatlink=1) ==================== -->
   <div id="adminPanel">
     <div class="admin-box">
-      <h2>Generator Link Undangan</h2>
-      <p>
-        Masukkan daftar nama tamu/teman (satu nama per baris). Setiap nama akan otomatis dibuatkan tautan undangan khusus beserta teks pengantar <strong>formal</strong> yang siap dikirim lewat WhatsApp.
+      <h2>Daftar Tamu &amp; Link Undangan</h2>
+      <p class="admin-sub">
+        Ketik nama tamu yang mau diundang (bisa 1 nama atau banyak nama sekaligus, 1 baris = 1 nama), lalu tekan tombol <strong>+ Tambah ke Daftar Tamu</strong>. Daftar otomatis tersimpan di HP Anda dan linknya langsung muncul di bawah.
       </p>
+
       <div class="form-group">
-        <label class="form-label" for="adminNames">Daftar Nama Tamu (1 baris = 1 nama)</label>
-        <textarea id="adminNames" class="form-textarea" rows="5" placeholder="Ahmad Fauzi&#10;Siti Aminah &amp; Keluarga&#10;Rekan-rekan Kelas B"></textarea>
+        <label class="form-label" for="adminNames">Tambah Nama Tamu (1 baris = 1 nama)</label>
+        <textarea id="adminNames" class="form-textarea" rows="4" placeholder="Ketik nama di sini, contoh:&#10;Ahmad Fauzi&#10;Siti Aminah &amp; Keluarga&#10;Rekan-rekan Kelas B"></textarea>
       </div>
-      <div class="form-group">
-        <label class="form-label" for="adminTemplate">Template Pesan WhatsApp Formal (gunakan [NAMA] dan [LINK])</label>
-        <textarea id="adminTemplate" class="form-textarea" rows="10">Assalamu'alaikum Warahmatullahi Wabarakatuh.
+
+      <button id="btnGenerateLinks" type="button" class="btn-submit-dark">+ Tambah ke Daftar Tamu</button>
+
+      <details class="admin-template-details">
+        <summary>
+          <span>Edit Template Pesan WhatsApp Formal</span>
+          <span style="font-size:11px;font-weight:400;color:#8a7363">Ketuk untuk buka/tutup &#9662;</span>
+        </summary>
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label" for="adminTemplate">Gunakan [NAMA] untuk nama tamu dan [LINK] untuk link undangan</label>
+          <textarea id="adminTemplate" class="form-textarea" rows="10">Assalamu'alaikum Warahmatullahi Wabarakatuh.
 
 Kepada Yth.
 Bapak/Ibu/Saudara/i *[NAMA]*
@@ -1852,9 +2014,19 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
 
 Hormat kami,
 *Cholil &amp; Aliya*</textarea>
+        </div>
+      </details>
+
+      <div class="admin-list-header">
+        <div id="adminStats" class="admin-stats">Daftar Tamu (0) <span>&bull; 0 terkirim</span></div>
+        <button id="btnClearGuests" type="button" class="btn-clear-all" style="display:none">Hapus Semua</button>
       </div>
-      <button id="btnGenerateLinks" class="btn-submit-dark">Buat Daftar Link Tamu</button>
-      <div id="generatedResults" style="margin-top:16px"></div>
+
+      <div class="admin-search" id="adminSearchWrap" style="display:none">
+        <input type="text" id="adminSearch" class="form-input" placeholder="Cari nama tamu di daftar..." />
+      </div>
+
+      <div id="generatedResults"></div>
     </div>
   </div>
 
@@ -2241,63 +2413,218 @@ Terima kasih. Wassalamu'alaikum Wr. Wb.`;
     });
 
     // =========================================================================
-    // 8. GENERATOR LINK TAMU (?buatlink=1)
+    // 8. DAFTAR TAMU & GENERATOR LINK PERMANEN (?buatlink=1)
     // =========================================================================
-    document.getElementById("btnGenerateLinks").addEventListener("click", () => {
-      const names = document.getElementById("adminNames").value
-        .split("\n")
-        .map((n) => n.trim())
-        .filter(Boolean);
-      const tpl = document.getElementById("adminTemplate").value;
-      const baseUrl = window.location.origin + window.location.pathname;
-      const box = document.getElementById("generatedResults");
-      box.innerHTML = "";
+    const GUEST_LIST_KEY = "cholil_aliya_guest_list_v1";
+    const WA_TPL_KEY = "cholil_aliya_wa_template_v1";
 
-      if (names.length === 0) {
-        showToast("Masukkan minimal 1 nama tamu terlebih dahulu");
+    const adminNamesEl = document.getElementById("adminNames");
+    const adminTplEl = document.getElementById("adminTemplate");
+    const adminResultsEl = document.getElementById("generatedResults");
+    const adminStatsEl = document.getElementById("adminStats");
+    const btnClearGuests = document.getElementById("btnClearGuests");
+    const adminSearchWrap = document.getElementById("adminSearchWrap");
+    const adminSearchEl = document.getElementById("adminSearch");
+
+    // Muat template tersimpan jika pernah diedit
+    const savedTpl = localStorage.getItem(WA_TPL_KEY);
+    if (savedTpl) {
+      adminTplEl.value = savedTpl;
+    }
+    adminTplEl.addEventListener("input", () => {
+      localStorage.setItem(WA_TPL_KEY, adminTplEl.value);
+    });
+
+    // Muat daftar tamu tersimpan
+    let guestList = [];
+    try {
+      guestList = JSON.parse(localStorage.getItem(GUEST_LIST_KEY) || "[]");
+      if (!Array.isArray(guestList)) guestList = [];
+    } catch (e) {
+      guestList = [];
+    }
+
+    function saveGuestList() {
+      localStorage.setItem(GUEST_LIST_KEY, JSON.stringify(guestList));
+    }
+
+    function buildGuestUrl(name) {
+      const baseUrl = window.location.origin + window.location.pathname;
+      return `${baseUrl}?to=${encodeURIComponent(name)}`;
+    }
+
+    function buildWaText(name, url) {
+      const tpl = adminTplEl.value;
+      return tpl.replace(/\[NAMA\]/g, name).replace(/\[LINK\]/g, url);
+    }
+
+    function renderGuestList() {
+      const query = (adminSearchEl.value || "").trim().toLowerCase();
+      const total = guestList.length;
+      const sentCount = guestList.filter((g) => g.sent).length;
+
+      adminStatsEl.innerHTML = `Daftar Tamu (${total}) <span>&bull; ${sentCount} terkirim</span>`;
+      btnClearGuests.style.display = total > 0 ? "inline-block" : "none";
+      adminSearchWrap.style.display = total > 3 ? "block" : "none";
+      adminResultsEl.innerHTML = "";
+
+      if (total === 0) {
+        adminResultsEl.innerHTML = `<div class="admin-empty">Daftar tamu masih kosong.<br>Ketik nama tamu di kotak atas lalu tekan <strong>+ Tambah ke Daftar Tamu</strong>.</div>`;
         return;
       }
 
-      names.forEach((name) => {
-        const url = `${baseUrl}?to=${encodeURIComponent(name)}`;
-        const waText = tpl.replace(/\[NAMA\]/g, name).replace(/\[LINK\]/g, url);
+      const filtered = guestList
+        .map((g, originalIdx) => ({ ...g, originalIdx }))
+        .filter((g) => !query || g.name.toLowerCase().includes(query));
+
+      if (filtered.length === 0) {
+        adminResultsEl.innerHTML = `<div class="admin-empty">Nama "${escapeHTML(query)}" tidak ditemukan di daftar.</div>`;
+        return;
+      }
+
+      filtered.forEach((guest) => {
+        const url = buildGuestUrl(guest.name);
+        const waText = buildWaText(guest.name, url);
         const waUrl = `https://wa.me/?text=${encodeURIComponent(waText)}`;
 
         const item = document.createElement("div");
-        item.className = "generated-item";
+        item.className = "generated-item" + (guest.sent ? " is-sent" : "");
         item.innerHTML = `
-          <strong>${escapeHTML(name)}</strong>
-          <span class="generated-url">${escapeHTML(url)}</span>
+          <div class="generated-top">
+            <div class="generated-name-wrap">
+              <span class="generated-num">${guest.originalIdx + 1}</span>
+              <strong>${escapeHTML(guest.name)}</strong>
+              ${guest.sent ? '<span class="sent-badge">&#10003; Terkirim</span>' : ''}
+            </div>
+            <button type="button" class="btn-del-guest" title="Hapus dari daftar" aria-label="Hapus">&times;</button>
+          </div>
+          <div class="generated-url">${escapeHTML(url)}</div>
           <div class="generated-btns">
             <a class="btn-mini btn-mini-wa" href="${waUrl}" target="_blank" rel="noopener">Kirim WhatsApp</a>
-            <button class="btn-mini btn-mini-msg">Salin Pesan + Link</button>
-            <button class="btn-mini btn-mini-copy">Salin Link Saja</button>
+            <button type="button" class="btn-mini btn-mini-msg">Salin Pesan + Link</button>
+            <button type="button" class="btn-mini btn-mini-copy">Salin Link</button>
+            <button type="button" class="btn-mini btn-mini-sent">${guest.sent ? "Batal Tandai" : "Tandai Terkirim"}</button>
           </div>
         `;
+
+        // Klik Kirim WA -> otomatis tandai terkirim
+        item.querySelector(".btn-mini-wa").addEventListener("click", () => {
+          const freshText = buildWaText(guest.name, url);
+          item.querySelector(".btn-mini-wa").href = `https://wa.me/?text=${encodeURIComponent(freshText)}`;
+          guestList[guest.originalIdx].sent = true;
+          saveGuestList();
+          setTimeout(() => renderGuestList(), 350);
+        });
+
         item.querySelector(".btn-mini-copy").addEventListener("click", () => {
-          copyText(url, `Link untuk ${name} disalin!`);
+          copyText(url, `Link untuk ${guest.name} disalin!`);
         });
+
         item.querySelector(".btn-mini-msg").addEventListener("click", () => {
-          copyText(waText, `Pesan formal untuk ${name} disalin!`);
+          const freshText = buildWaText(guest.name, url);
+          copyText(freshText, `Pesan + link untuk ${guest.name} disalin!`);
         });
-        box.appendChild(item);
+
+        item.querySelector(".btn-mini-sent").addEventListener("click", () => {
+          guestList[guest.originalIdx].sent = !guestList[guest.originalIdx].sent;
+          saveGuestList();
+          renderGuestList();
+        });
+
+        item.querySelector(".btn-del-guest").addEventListener("click", () => {
+          const removedName = guestList[guest.originalIdx].name;
+          guestList.splice(guest.originalIdx, 1);
+          saveGuestList();
+          renderGuestList();
+          showToast(`"${removedName}" dihapus dari daftar`);
+        });
+
+        adminResultsEl.appendChild(item);
       });
+    }
+
+    document.getElementById("btnGenerateLinks").addEventListener("click", () => {
+      const rawLines = adminNamesEl.value
+        .split(/\r?\n/)
+        .map((n) => n.trim())
+        .filter(Boolean);
+
+      if (rawLines.length === 0) {
+        showToast("Ketik dulu minimal 1 nama tamu di kotak atas!");
+        adminNamesEl.focus();
+        return;
+      }
+
+      let added = 0;
+      let skipped = 0;
+      rawLines.forEach((name) => {
+        const exists = guestList.some((g) => g.name.toLowerCase() === name.toLowerCase());
+        if (!exists) {
+          guestList.push({ name, sent: false });
+          added++;
+        } else {
+          skipped++;
+        }
+      });
+
+      saveGuestList();
+      adminNamesEl.value = "";
+      adminSearchEl.value = "";
+      renderGuestList();
+
+      if (added > 0 && skipped === 0) {
+        showToast(`${added} nama ditambahkan ke daftar tamu!`);
+      } else if (added > 0 && skipped > 0) {
+        showToast(`${added} nama ditambahkan (${skipped} sudah ada di daftar)`);
+      } else {
+        showToast("Nama tersebut sudah ada di dalam daftar!");
+      }
     });
+
+    adminSearchEl.addEventListener("input", () => {
+      renderGuestList();
+    });
+
+    btnClearGuests.addEventListener("click", () => {
+      if (confirm("Hapus semua nama dari daftar tamu?")) {
+        guestList = [];
+        saveGuestList();
+        renderGuestList();
+        showToast("Semua daftar tamu telah dikosongkan");
+      }
+    });
+
+    // Render daftar tamu tersimpan saat halaman dibuka
+    renderGuestList();
 
     // =========================================================================
     // UTILITAS COPY & TOAST
     // =========================================================================
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(msg || "Berhasil disalin!");
+      } catch (e) {
+        showToast("Gagal menyalin otomatis, silakan salin manual");
+      }
+      document.body.removeChild(ta);
+    }
+
     function copyText(text, msg) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(msg || "Berhasil disalin!"));
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(msg || "Berhasil disalin!"))
+          .catch(() => fallbackCopy(text, msg));
       } else {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        showToast(msg || "Berhasil disalin!");
+        fallbackCopy(text, msg);
       }
     }
 
