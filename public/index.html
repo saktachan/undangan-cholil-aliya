@@ -1038,9 +1038,61 @@
 
     .wish-text {
       font-size: 12.5px;
-      line-height: 1.6;
+      line-height: 1.68;
       color: var(--text-dark);
-      white-space: pre-line;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      unicode-bidi: plaintext;
+    }
+
+    .wish-text strong {
+      font-weight: 600;
+      color: var(--mocha-deep);
+    }
+
+    .btn-wish-send:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .wishes-sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      line-height: 1.45;
+      width: 100%;
+    }
+
+    .wishes-sync-badge.online {
+      background: #edf7ee;
+      color: #26602b;
+      border: 1px solid #c5e2c8;
+    }
+
+    .wishes-sync-badge.local {
+      background: #fdf4e7;
+      color: #8a561a;
+      border: 1px solid #ebd4b0;
+    }
+
+    .admin-wish-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #ece2d7;
+      font-size: 12px;
+    }
+
+    .admin-wish-row:last-child {
+      border-bottom: none;
     }
 
     .btn-load-more {
@@ -2460,7 +2512,7 @@
             <textarea id="wishMessage" class="form-textarea" rows="3" placeholder="Tuliskan ucapan selamat &amp; doa restu..." required></textarea>
           </div>
           <div class="wish-submit-row" data-anim="zoom-in" data-delay="400">
-            <button type="submit" class="btn-wish-send">Kirim Ucapan</button>
+            <button id="btnWishSend" type="submit" class="btn-wish-send">Kirim Ucapan</button>
           </div>
         </form>
 
@@ -2497,6 +2549,8 @@
       <p class="admin-sub">
         Ketik nama tamu yang mau diundang (bisa 1 nama atau banyak nama sekaligus, 1 baris = 1 nama), lalu tekan tombol <strong>+ Tambah ke Daftar Tamu</strong>. Daftar otomatis tersimpan di HP Anda dan linknya langsung muncul di bawah.
       </p>
+
+      <div id="wishesSyncStatus" class="wishes-sync-badge local">Memeriksa koneksi database ucapan (Friends Wishes)...</div>
 
       <div class="form-group">
         <label class="form-label" for="adminNames">Tambah Nama Tamu (1 baris = 1 nama)</label>
@@ -2548,9 +2602,20 @@ Kami yang berbahagia,
         </div>
       </details>
 
+      <details class="admin-template-details" id="adminWishesBox">
+        <summary>
+          <span id="adminWishesSummary">Kelola Ucapan Masuk / Friends Wishes (0)</span>
+          <span style="font-size:11px;font-weight:400;color:#8a7363">Ketuk untuk buka/tutup &#9662;</span>
+        </summary>
+        <div id="adminWishesList" style="max-height:260px; overflow-y:auto;"></div>
+      </details>
+
       <div class="admin-list-header">
         <div id="adminStats" class="admin-stats">Daftar Tamu (0) <span>&bull; 0 terkirim</span></div>
-        <button id="btnClearGuests" type="button" class="btn-clear-all" style="display:none">Hapus Semua</button>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button id="btnResetWishes" type="button" class="btn-clear-all">Reset Wishes</button>
+          <button id="btnClearGuests" type="button" class="btn-clear-all" style="display:none">Hapus Semua Tamu</button>
+        </div>
       </div>
 
       <div class="admin-search" id="adminSearchWrap" style="display:none">
@@ -2605,7 +2670,12 @@ Kami yang berbahagia,
         }
       ],
 
-      musicUrl: "./lagu-nasyid.mp3"
+      musicUrl: "./lagu-nasyid.mp3",
+
+      // URL Firebase Realtime Database agar ucapan (Friends Wishes) tersimpan online & terlihat semua tamu secara real-time.
+      // Biarkan kosong ("") untuk deteksi otomatis dari project Firebase Hosting Anda,
+      // atau tempel langsung URL Realtime Database Anda (contoh: "https://undangan-cholil-aliya-default-rtdb.asia-southeast1.firebasedatabase.app")
+      wishesDbUrl: ""
     };
 
     // =========================================================================
@@ -2879,49 +2949,228 @@ Terima kasih. Wassalamu'alaikum Wr. Wb.`;
       window.open(waUrl, "_blank", "noopener");
     });
 
-    // Wishes kosong tanpa contoh bawaan (pakai key baru agar data contoh lama terbersihkan)
-    const WISHES_KEY = "cholil_aliya_wishes_v2";
-    let wishes = JSON.parse(localStorage.getItem(WISHES_KEY) || "[]");
-    let visibleCount = 5;
+    // =========================================================================
+    // FRIENDS WISHES — REAL-TIME CLOUD (FIREBASE RTDB) + WAKTU AKURAT & FORMAT UTUH
+    // =========================================================================
+    const WISHES_KEY = "cholil_aliya_wishes_v4";
+    localStorage.removeItem("cholil_aliya_wishes_v2");
+    localStorage.removeItem("cholil_aliya_wishes_v3");
+
+    const didResetWishes = params.get("resetwishes") === "1";
+    if (didResetWishes) {
+      params.delete("resetwishes");
+      const cleanQs = params.toString();
+      const cleanUrl = window.location.pathname + (cleanQs ? "?" + cleanQs : "");
+      window.history.replaceState({}, "", cleanUrl);
+    }
+
+    let wishesMap = {};
+    let wishes = [];
+    let visibleCount = 6;
+    let activeWishesDbUrl = "";
+    let wishesEventSource = null;
+    let wishesPollTimer = null;
+    let isCloudConnected = false;
+    let wishesLoadedOnce = false;
+
+    const BULAN_SHORT = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+    const BULAN_FULL = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
 
     function escapeHTML(str) {
-      return str.replace(/[&<>"']/g, (m) => ({
+      return String(str || "").replace(/[&<>"']/g, (m) => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[m]));
     }
 
-    function renderWishes(animateFirst = false) {
+    // Pertahankan seluruh pemformatan teks (baris baru, paragraf, spasi, emoji, tulisan Arab, *tebal*, _miring_, ~coret~) dengan aman
+    function formatWishMessage(rawText) {
+      const normalized = String(rawText || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+      let safe = escapeHTML(normalized);
+      // Format bergaya WhatsApp (*tebal*, _miring_, ~coret~) secara aman tanpa merusak teks biasa
+      safe = safe.replace(/(^|[\s(])\*([^*\n]+?)\*(?=[\s.,!?;:)]|$)/g, "$1<strong>$2</strong>");
+      safe = safe.replace(/(^|[\s(])_([^_\n]+?)_(?=[\s.,!?;:)]|$)/g, "$1<em>$2</em>");
+      safe = safe.replace(/(^|[\s(])~([^~\n]+?)~(?=[\s.,!?;:)]|$)/g, "$1<s>$2</s>");
+      return safe;
+    }
+
+    // Format waktu unggah secara real-time (relatif + jam tepat saat diunggah)
+    function formatClockHHMM(dateObj) {
+      const hh = String(dateObj.getHours()).padStart(2, "0");
+      const mm = String(dateObj.getMinutes()).padStart(2, "0");
+      return `${hh}:${mm}`;
+    }
+
+    function formatExactDateTime(ts) {
+      const num = Number(ts);
+      if (!num || Number.isNaN(num)) return "";
+      const d = new Date(num);
+      return `${d.getDate()} ${BULAN_FULL[d.getMonth()]} ${d.getFullYear()}, ${formatClockHHMM(d)}`;
+    }
+
+    function formatWishTime(ts, fallbackText = "") {
+      const num = Number(ts);
+      if (!num || Number.isNaN(num)) return fallbackText || "Baru saja";
+
+      const now = new Date();
+      const d = new Date(num);
+      const diffSec = Math.floor((now.getTime() - num) / 1000);
+      const clock = formatClockHHMM(d);
+
+      if (diffSec < 45) return `Baru saja • ${clock}`;
+      if (diffSec < 3600) {
+        const mins = Math.max(1, Math.floor(diffSec / 60));
+        return `${mins} menit lalu • ${clock}`;
+      }
+
+      const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const startOfDate = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+      const dayDiff = Math.round((startOfToday - startOfDate) / 86400000);
+
+      if (dayDiff === 0) {
+        const hrs = Math.max(1, Math.floor(diffSec / 3600));
+        return `${hrs} jam lalu • ${clock}`;
+      }
+      if (dayDiff === 1) {
+        return `Kemarin • ${clock}`;
+      }
+      if (dayDiff > 1 && dayDiff < 7) {
+        return `${dayDiff} hari lalu • ${clock}`;
+      }
+      return `${d.getDate()} ${BULAN_SHORT[d.getMonth()]} ${d.getFullYear()} • ${clock}`;
+    }
+
+    function rebuildWishesArray() {
+      const list = Object.keys(wishesMap)
+        .map((id) => {
+          const item = wishesMap[id];
+          if (!item || typeof item !== "object") return null;
+          const name = String(item.name || "").trim();
+          const message = String(item.message || "");
+          if (!name || !message.trim()) return null;
+          const createdAt = Number(item.createdAt) || 0;
+          return { id, name, message, createdAt, time: item.time || "" };
+        })
+        .filter(Boolean);
+
+      list.sort((a, b) => (b.createdAt - a.createdAt) || b.id.localeCompare(a.id));
+      wishes = list;
+    }
+
+    function saveLocalWishesCache() {
+      try {
+        localStorage.setItem(WISHES_KEY, JSON.stringify(wishesMap));
+      } catch (e) {}
+    }
+
+    function loadLocalWishesCache() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(WISHES_KEY) || "{}");
+        if (Array.isArray(raw)) {
+          wishesMap = {};
+          raw.forEach((w, idx) => {
+            wishesMap[`local_${idx}`] = {
+              name: w.name,
+              message: w.message,
+              createdAt: Number(w.createdAt) || Date.now(),
+              time: w.time || ""
+            };
+          });
+        } else if (raw && typeof raw === "object") {
+          wishesMap = raw;
+        }
+      } catch (e) {
+        wishesMap = {};
+      }
+      rebuildWishesArray();
+    }
+
+    function updateSyncStatusBadge(statusText, online) {
+      const badge = document.getElementById("wishesSyncStatus");
+      if (!badge) return;
+      badge.className = "wishes-sync-badge " + (online ? "online" : "local");
+      badge.textContent = statusText;
+    }
+
+    function renderAdminWishesList() {
+      const sumEl = document.getElementById("adminWishesSummary");
+      const boxEl = document.getElementById("adminWishesList");
+      if (!sumEl || !boxEl) return;
+
+      sumEl.textContent = `Kelola Ucapan Masuk / Friends Wishes (${wishes.length})`;
+      if (wishes.length === 0) {
+        boxEl.innerHTML = `<p style="font-size:11.5px; color:#8a7363; font-style:italic; padding:6px 2px;">Belum ada ucapan yang masuk.</p>`;
+        return;
+      }
+
+      boxEl.innerHTML = "";
+      wishes.forEach((w) => {
+        const row = document.createElement("div");
+        row.className = "admin-wish-row";
+        row.innerHTML = `
+          <div style="min-width:0; flex:1;">
+            <strong style="color:#543f33;">${escapeHTML(w.name)}</strong>
+            <span style="font-size:10.5px; color:#8a7363; margin-left:6px;">${escapeHTML(formatWishTime(w.createdAt, w.time))}</span>
+            <div style="color:#6d584b; white-space:pre-wrap; word-break:break-word; margin-top:3px;">${formatWishMessage(w.message)}</div>
+          </div>
+          <button type="button" class="btn-del-guest" title="Hapus ucapan ini" aria-label="Hapus ucapan">&times;</button>
+        `;
+        row.querySelector(".btn-del-guest").addEventListener("click", () => deleteSingleWish(w.id, w.name));
+        boxEl.appendChild(row);
+      });
+    }
+
+    function renderWishes(animateId = null, skipRevealAnim = false) {
       const listEl = document.getElementById("wishesList");
       const countEl = document.getElementById("wishesCount");
       const moreBtn = document.getElementById("btnLoadMore");
 
       countEl.textContent = `${wishes.length} BEST FRIENDS WISHES`;
       listEl.innerHTML = "";
+      renderAdminWishesList();
+
+      if (!wishesLoadedOnce && activeWishesDbUrl && wishes.length === 0) {
+        listEl.innerHTML = `<p class="wishes-empty in-view">Memuat ucapan dari para tamu...</p>`;
+        moreBtn.style.display = "none";
+        return;
+      }
 
       if (wishes.length === 0) {
         listEl.innerHTML = `<p class="wishes-empty" data-anim="fade-up" data-delay="120">Belum ada ucapan. Jadilah yang pertama menuliskan doa restu untuk kedua mempelai.</p>`;
-        if (elemObserver) {
+        const emptyEl = listEl.querySelector(".wishes-empty");
+        if (skipRevealAnim) {
+          emptyEl.classList.add("in-view");
+        } else if (elemObserver) {
           applyDelays(listEl);
-          listEl.querySelectorAll("[data-anim]").forEach((el) => elemObserver.observe(el));
+          elemObserver.observe(emptyEl);
+          revealCurrentlyVisible();
         }
         moreBtn.style.display = "none";
         return;
       }
 
+      const wishesSectionEl = document.getElementById("secWishes");
+      const sectionAlreadyVisible = wishesSectionEl && wishesSectionEl.getBoundingClientRect().top < window.innerHeight;
+
       wishes.slice(0, visibleCount).forEach((w, idx) => {
         const div = document.createElement("div");
-        div.className = "wish-item" + (animateFirst && idx === 0 ? " new-wish" : "");
+        const isJustAdded = Boolean(animateId && w.id === animateId);
+        div.className = "wish-item" + (isJustAdded ? " new-wish" : "");
         div.setAttribute("data-anim", idx % 2 === 0 ? "fade-right" : "fade-left");
-        div.setAttribute("data-delay", String(Math.min(idx * 120, 480)));
-        if (animateFirst && idx === 0) {
+        div.setAttribute("data-delay", String(Math.min(idx * 90, 360)));
+
+        if (isJustAdded || skipRevealAnim || sectionAlreadyVisible) {
           div.classList.add("in-view");
         }
+
+        const timeLabel = formatWishTime(w.createdAt, w.time);
+        const exactTitle = formatExactDateTime(w.createdAt);
+
         div.innerHTML = `
           <div class="wish-header">
             <span class="wish-author">${escapeHTML(w.name)}</span>
-            <span class="wish-time">&bull; ${escapeHTML(w.time)}</span>
+            <span class="wish-time" data-ts="${w.createdAt}" title="${escapeHTML(exactTitle)}">&bull; ${escapeHTML(timeLabel)}</span>
           </div>
-          <p class="wish-text">${escapeHTML(w.message)}</p>
+          <p class="wish-text">${formatWishMessage(w.message)}</p>
         `;
         listEl.appendChild(div);
         if (elemObserver) {
@@ -2932,24 +3181,283 @@ Terima kasih. Wassalamu'alaikum Wr. Wb.`;
 
       moreBtn.style.display = wishes.length > visibleCount ? "block" : "none";
     }
-    renderWishes();
+
+    // Perbarui label waktu ("Baru saja" -> "1 menit lalu" -> dst.) otomatis setiap 30 detik
+    setInterval(() => {
+      document.querySelectorAll(".wish-time[data-ts]").forEach((el) => {
+        const ts = Number(el.getAttribute("data-ts"));
+        if (ts) {
+          el.textContent = `• ${formatWishTime(ts)}`;
+        }
+      });
+    }, 30000);
+
+    // Deteksi URL Firebase Realtime Database secara otomatis (atau dari CONFIG.wishesDbUrl)
+    async function resolveFirebaseDbUrl() {
+      const manualUrl = (CONFIG.wishesDbUrl || "").trim().replace(/\/+$/, "");
+      if (manualUrl) return manualUrl;
+
+      let detectedProjectId = "";
+      try {
+        const initRes = await fetch("/__/firebase/init.json", { cache: "no-store" });
+        if (initRes.ok) {
+          const initJson = await initRes.json();
+          if (initJson.databaseURL) {
+            return String(initJson.databaseURL).trim().replace(/\/+$/, "");
+          }
+          if (initJson.projectId) {
+            detectedProjectId = String(initJson.projectId).trim();
+          }
+        }
+      } catch (e) {}
+
+      // Coba deteksi otomatis endpoint standar Firebase Realtime Database untuk project ini
+      const hostPrefix = window.location.hostname.endsWith(".web.app")
+        ? window.location.hostname.replace(/\.web\.app$/, "")
+        : window.location.hostname.endsWith(".firebaseapp.com")
+          ? window.location.hostname.replace(/\.firebaseapp\.com$/, "")
+          : "";
+      const projectIds = [...new Set([detectedProjectId, hostPrefix, "undangan-cholil-aliya"].filter(Boolean))];
+      const candidates = [];
+      projectIds.forEach((pid) => {
+        candidates.push(`https://${pid}-default-rtdb.asia-southeast1.firebasedatabase.app`);
+        candidates.push(`https://${pid}-default-rtdb.firebaseio.com`);
+      });
+
+      for (const base of candidates) {
+        try {
+          const probe = await fetch(`${base}/wishes.json?shallow=true`, { cache: "no-store" });
+          if (probe.ok) return base;
+        } catch (e) {}
+      }
+      return "";
+    }
+
+    async function fetchWishesFromCloud(silent = false) {
+      if (!activeWishesDbUrl) return false;
+      try {
+        const res = await fetch(`${activeWishesDbUrl}/wishes.json`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        wishesMap = (data && typeof data === "object") ? data : {};
+        isCloudConnected = true;
+        wishesLoadedOnce = true;
+        rebuildWishesArray();
+        saveLocalWishesCache();
+        renderWishes(null, silent);
+        updateSyncStatusBadge("● Online Real-Time — Ucapan tersimpan di cloud & terlihat oleh semua tamu", true);
+        return true;
+      } catch (err) {
+        if (!silent) {
+          updateSyncStatusBadge("● Gagal tersambung ke Firebase Database — periksa Rules (.read/.write: true)", false);
+        }
+        return false;
+      }
+    }
+
+    function startWishesRealtimeStream() {
+      if (!activeWishesDbUrl) return;
+      if (wishesEventSource) {
+        wishesEventSource.close();
+        wishesEventSource = null;
+      }
+      if (wishesPollTimer) {
+        clearInterval(wishesPollTimer);
+        wishesPollTimer = null;
+      }
+
+      if (typeof EventSource !== "undefined") {
+        try {
+          const es = new EventSource(`${activeWishesDbUrl}/wishes.json`);
+          wishesEventSource = es;
+
+          es.addEventListener("put", (evt) => {
+            try {
+              const payload = JSON.parse(evt.data);
+              isCloudConnected = true;
+              wishesLoadedOnce = true;
+              updateSyncStatusBadge("● Online Real-Time — Ucapan tersimpan di cloud & terlihat oleh semua tamu", true);
+
+              if (payload.path === "/") {
+                wishesMap = (payload.data && typeof payload.data === "object") ? payload.data : {};
+                rebuildWishesArray();
+                saveLocalWishesCache();
+                renderWishes(null, true);
+              } else {
+                const key = payload.path.replace(/^\/+/, "").split("/")[0];
+                if (!key) return;
+                if (payload.data === null) {
+                  delete wishesMap[key];
+                  rebuildWishesArray();
+                  saveLocalWishesCache();
+                  renderWishes(null, true);
+                } else {
+                  const isNewKey = !wishesMap[key];
+                  wishesMap[key] = payload.data;
+                  rebuildWishesArray();
+                  saveLocalWishesCache();
+                  renderWishes(isNewKey ? key : null, true);
+                }
+              }
+            } catch (e) {}
+          });
+
+          es.addEventListener("patch", (evt) => {
+            try {
+              const payload = JSON.parse(evt.data);
+              if (payload.path === "/" && payload.data && typeof payload.data === "object") {
+                Object.assign(wishesMap, payload.data);
+                rebuildWishesArray();
+                saveLocalWishesCache();
+                renderWishes(null, true);
+              }
+            } catch (e) {}
+          });
+
+          es.onerror = () => {
+            // Fallback polling lembut jika jaringan seluler memutus stream SSE
+            if (!wishesPollTimer) {
+              wishesPollTimer = setInterval(() => fetchWishesFromCloud(true), 20000);
+            }
+          };
+          return;
+        } catch (e) {}
+      }
+
+      wishesPollTimer = setInterval(() => fetchWishesFromCloud(true), 20000);
+    }
+
+    async function deleteSingleWish(wishId, authorName) {
+      if (!confirm(`Hapus ucapan dari "${authorName}"?`)) return;
+      if (activeWishesDbUrl && !String(wishId).startsWith("local_")) {
+        try {
+          const res = await fetch(`${activeWishesDbUrl}/wishes/${encodeURIComponent(wishId)}.json`, {
+            method: "DELETE"
+          });
+          if (!res.ok) throw new Error("Gagal menghapus dari database");
+        } catch (e) {
+          showToast("Gagal menghapus dari server, periksa koneksi/rules Firebase");
+          return;
+        }
+      }
+      delete wishesMap[wishId];
+      rebuildWishesArray();
+      saveLocalWishesCache();
+      renderWishes(null, true);
+      showToast(`Ucapan dari "${authorName}" dihapus`);
+    }
+
+    async function resetAllWishes(requireConfirm = true) {
+      const msg = isCloudConnected
+        ? "Hapus SEMUA ucapan (Friends Wishes) dari database online untuk semua tamu?"
+        : "Hapus semua ucapan (Friends Wishes) yang tersimpan di browser ini?";
+      if (requireConfirm && !confirm(msg)) return;
+
+      if (activeWishesDbUrl) {
+        try {
+          const res = await fetch(`${activeWishesDbUrl}/wishes.json`, { method: "DELETE" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+        } catch (e) {
+          showToast("Gagal mereset di server Firebase, periksa koneksi/rules");
+          return;
+        }
+      }
+      wishesMap = {};
+      wishes = [];
+      localStorage.removeItem(WISHES_KEY);
+      renderWishes(null, true);
+      showToast("Semua ucapan (Wishes) berhasil direset!");
+    }
+
+    async function initWishesSystem() {
+      loadLocalWishesCache();
+      renderWishes();
+
+      activeWishesDbUrl = await resolveFirebaseDbUrl();
+      if (activeWishesDbUrl) {
+        const ok = await fetchWishesFromCloud(false);
+        if (ok) {
+          startWishesRealtimeStream();
+        }
+      } else {
+        wishesLoadedOnce = true;
+        renderWishes();
+        updateSyncStatusBadge("● Mode Lokal — Aktifkan Realtime Database di Firebase Console agar ucapan terlihat semua tamu", false);
+      }
+
+      if (didResetWishes) {
+        setTimeout(() => resetAllWishes(true), 450);
+      }
+    }
+
+    initWishesSystem();
 
     document.getElementById("btnLoadMore").addEventListener("click", () => {
-      visibleCount += 5;
-      renderWishes();
+      visibleCount += 6;
+      renderWishes(null, true);
     });
 
-    document.getElementById("wishForm").addEventListener("submit", (e) => {
+    document.getElementById("wishForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const name = document.getElementById("wishName").value.trim();
-      const message = document.getElementById("wishMessage").value.trim();
+      const nameInput = document.getElementById("wishName");
+      const msgInput = document.getElementById("wishMessage");
+      const sendBtn = document.getElementById("btnWishSend");
+
+      const name = nameInput.value.trim();
+      const message = msgInput.value.replace(/\r\n/g, "\n").replace(/\r/g, "\n").trim();
       if (!name || !message) return;
 
-      wishes.unshift({ name, time: "Baru saja", message });
-      localStorage.setItem(WISHES_KEY, JSON.stringify(wishes));
-      document.getElementById("wishMessage").value = "";
-      renderWishes(true);
-      showToast("Terima kasih atas ucapan & doa restunya!");
+      sendBtn.disabled = true;
+      sendBtn.textContent = "Mengirim...";
+
+      const nowTs = Date.now();
+
+      try {
+        if (activeWishesDbUrl) {
+          const res = await fetch(`${activeWishesDbUrl}/wishes.json`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json; charset=utf-8" },
+            body: JSON.stringify({
+              name,
+              message,
+              createdAt: { ".sv": "timestamp" }
+            })
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const resJson = await res.json();
+          const newId = resJson && resJson.name ? resJson.name : `cloud_${nowTs}`;
+
+          wishesMap[newId] = { name, message, createdAt: nowTs };
+          isCloudConnected = true;
+          wishesLoadedOnce = true;
+          rebuildWishesArray();
+          saveLocalWishesCache();
+          msgInput.value = "";
+          renderWishes(newId, true);
+          showToast("Terima kasih! Ucapan Anda sudah tampil untuk semua tamu.");
+        } else {
+          const localId = `local_${nowTs}`;
+          wishesMap[localId] = { name, message, createdAt: nowTs };
+          wishesLoadedOnce = true;
+          rebuildWishesArray();
+          saveLocalWishesCache();
+          msgInput.value = "";
+          renderWishes(localId, true);
+          showToast("Terima kasih atas ucapan & doa restunya!");
+        }
+      } catch (err) {
+        // Fallback simpan lokal bila jaringan sedang offline
+        const localId = `local_${nowTs}`;
+        wishesMap[localId] = { name, message, createdAt: nowTs };
+        rebuildWishesArray();
+        saveLocalWishesCache();
+        msgInput.value = "";
+        renderWishes(localId, true);
+        showToast("Tersimpan di perangkat (koneksi server sedang gangguan)");
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.textContent = "Kirim Ucapan";
+      }
     });
 
     // =========================================================================
@@ -3215,6 +3723,10 @@ _Wassalamu'alaikum Wr. Wb._
 
     adminSearchEl.addEventListener("input", () => {
       renderGuestList();
+    });
+
+    document.getElementById("btnResetWishes").addEventListener("click", () => {
+      resetAllWishes(true);
     });
 
     btnClearGuests.addEventListener("click", () => {
